@@ -1,8 +1,8 @@
 # clean-report
 
-> **v0.1.0** · Minimalist, big-tech editorial PDF research reports & 1-page executive summaries as an AI Agent Skill.
+> **v0.2.0** · Minimalist, big-tech editorial PDF research reports & 1-page executive summaries as an AI Agent Skill.
 
-受前沿 AI 研究院（如 Anthropic）官方研报排版逻辑启发：**文字是文字，图表是图表**——不做花哨的深色封面与 KPI 卡片堆砌，只保留克制的窄栏阅读流、统一暖框矢量图表与高信噪比信息层级。
+受前沿 AI 研究院（如 Anthropic）官方研报与四大信息设计经典原则（Tufte 数据墨水比、Minto 结论先行、Bringhurst/Butterick 版式呼吸感、Zinsser 清晰无黑话写作）启发：**文字是文字，图表是图表**——不做花哨的深色封面与 KPI 卡片堆砌，也不靠僵硬模板限制大模型发挥，只提供克制的视觉底座与核心方向。
 
 ## 设计原则（最小引入）
 
@@ -11,7 +11,7 @@
   - **精简版（1 页核心发现）**：左文右图非对称一页纸，适合老板与团队快速扫读；
   - **详版（多页深度研报）**：暖石极简封面 + 5.35in 居中窄栏正文 + 6.84in 宽栏双层暖框图表 + 极简细线表 + 结尾口径边界说明。
 - **中英混排零漂移**：采用免费开源的 **思源宋体可变字重（`Source Han Serif SC VF`）**，彻底消除中英基线上浮与老式数字高低错落，自动开启等高齐线数字。
-- **图表强统一且省 Token**：内置零依赖 `scripts/chart.py`，只需传 JSON 数据即可生成 4 种统一皮肤的纯矢量 SVG（折线/对数折线、100% 堆叠柱、横向堆叠分布、双子图对照），支持 `--accent` 一键切换公司品牌主色。
+- **图表统一而不设限**：只约束视觉语言（暖灰网格、L 轴、单主色、直接标注），让模型按数据形态自由绘制最贴切的矢量 SVG；同时保留零依赖 `scripts/chart.py` 作为常用图型的快捷脚手架。
 
 ## 目录结构
 
@@ -23,7 +23,7 @@ clean-report/
 │   ├── chart.py              # 零依赖纯矢量 SVG 图表生成器
 │   └── render.py             # 跨平台 Chrome/Edge PDF 渲染 + 预览图导出
 ├── examples/sample-spec.json # 最小图表数据示例
-└── VERSION                   # 0.1.0
+└── VERSION                   # 0.2.0
 ```
 
 ## 安装与跨机同步

@@ -5,58 +5,58 @@ description: 'Create clean, restrained, big-tech editorial PDF research reports 
 
 # clean-report
 
-Produce calm, high-trust editorial PDF reports modeled on modern research lab publications (clear prose, unified vector charts, generous whitespace, zero decorative clutter).
+Produce calm, high-trust editorial PDF reports modeled on modern research lab publications. This skill defines **taste, first principles, and compatibility baselines**—never rigid molds that cap what a capable model can design for a specific dataset or narrative.
 
-## Core Philosophy (Subtractive Rules)
+## Guiding First Principles
 
-1. **Text is text**: Use a narrow, centered serif reading column (`5.35in` on Letter). Never add KPI dashboard grids, dark hero banners, colored callout boxes, decorative borders, drop shadows, or running top headers.
-2. **Charts are charts**: Every figure sits in the exact same wide (`6.84in`) double warm mat (`.figure-mat > .figure-canvas`) with a crisp sans-serif caption below.
-3. **One accent hue**: Keep 95%+ of the page in near-black ink and warm neutrals. Use a single `--accent` hue (default terracotta `#C85F3C`; override `:root { --accent: ... }` when a company brand color is requested).
-4. **Two formats only**:
-   - **Full Report (`mode-full`)**: Warm-stone cover → narrow-column prose + wide-frame charts + hairline tables → methodology & limitations endnote.
-   - **1-Page Summary (`mode-summary`)**: Asymmetric 2-column executive brief (left bold-lead prose, right 3–4 compact vector chart cards) fitting strictly on 1 page.
+1. **Maximize Data-Ink Ratio (Tufte)**: Every mark on the page must carry meaning. Strip chartjunk—no dark hero banners, KPI dashboard cards, colored callout boxes, drop shadows, zebra stripes, or top running headers. Prefer direct labels next to data over detached legends.
+2. **Conclusion First (Minto)**: Lead every section and key paragraph with a **bold assertion sentence** (`<strong>...</strong>`), followed by crisp evidence. A busy reader scanning only bold leads should grasp the full argument in 30 seconds.
+3. **Active Whitespace & Comfortable Measure (Bringhurst / Butterick)**: Text is text—keep prose in a narrow centered serif column (`5.35in`, ~30–38 CJK chars/line). Charts are charts—frame them in the wide double warm mat (`6.84in`, `.figure-mat > .figure-canvas`). Tables hold scannable phrases and numbers (1–2 lines per cell), never dense prose paragraphs.
+4. **Clear, Jargon-Free Prose (Zinsser)**: Clarity is half of visual elegance. Before typesetting, distill clunky jargon, literal translations, and internal slang into plain, accurate language (keep exact data definitions and original terms in parentheses only when needed). Respect verbatim wording only if the user explicitly asks not to edit the text.
+
+## Visual Baseline (Restrained Defaults)
+
+- **One accent hue**: Keep 95%+ of the page in near-black ink and warm neutrals. Use a single `--accent` hue (default terracotta `#C85F3C`; override `:root { --accent: ... }` for a company brand color).
+- **Two formats**:
+  - **Full Report (`mode-full`)**: Warm-stone cover → narrow-column prose + wide-frame charts + hairline tables → methodology & limitations endnote.
+  - **1-Page Summary (`mode-summary`)**: Asymmetric 2-column executive brief (left bold-lead prose, right compact vector chart cards) fitting strictly on 1 page.
 
 ## Workflow (4 Steps)
 
-### 1. Decide Scope & Structure
-- Confirm whether the user wants a **1-page summary**, a **multi-page full report**, or **both** (dual deliverables).
-- Draft the outline with assertion-first prose: every key paragraph starts with a **bold conclusion sentence** (`<strong>...</strong>`).
-- Never invent raw empirical logs; if using benchmark trends or illustrative models, disclose the exact scope in the closing **调研口径与局限性说明** section.
+### 1. Clarify Prose & Structure
+- Confirm whether the user wants a **1-page summary**, a **multi-page full report**, or **both**.
+- Edit for clarity and narrative rhythm first: assertion-first paragraphs, concise scannable table cells, and an honest closing **调研口径与局限性说明** (never fabricate raw empirical logs).
 
-### 2. Generate Unified Vector Charts (`scripts/chart.py`)
-Do **not** hand-write hundreds of lines of raw SVG when a standard chart fits. Write a compact JSON spec and run:
+### 2. Design Unified Vector Charts (Free-Form SVG or `scripts/chart.py`)
+- Choose whatever chart form best reveals the data—do **not** force data into a preset template if a custom vector SVG tells the story cleaner.
+- Keep all charts in a report visually unified: same warm-neutral palette (`#EAE6DD` gridlines, `#ABA69C` L-axes, `#7A766E` ticks, single `--accent` + muted grays), crisp sans-serif labels, and direct annotations.
+- For common standard charts (`line`, `stacked_bar`, `hbar_stacked`, `dual`), `scripts/chart.py` is available as an optional zero-dependency shortcut:
+  ```bash
+  python3 <skill_dir>/scripts/chart.py spec.json -o chart.svg
+  ```
+- Inline `<svg>` directly inside `.figure-canvas` (full mode) or `.summary-card` (summary mode).
 
-```bash
-python3 <skill_dir>/scripts/chart.py spec.json -o chart.svg
-```
-
-Supported chart types (all share the exact same palette, L-axes, horizontal gridlines, and direct labels):
-- `line`: Multi-series line chart (supports `"y_scale": "log"`, `"dashed": true`, direct right-end labels).
-- `stacked_bar`: 100% vertical stacked bar chart with inline percentage labels and right legend.
-- `hbar_stacked`: 100% horizontal stacked distribution bars with top inline legend.
-- `dual`: Two side-by-side charts (`left` and `right`) inside one unified canvas.
-
-Inline the generated `<svg>` directly inside `.figure-canvas` (full mode) or `.summary-card` (summary mode).
-
-### 3. Assemble HTML with `styles/report.css`
-- Link or inline `<skill_dir>/styles/report.css` so the HTML is self-contained.
-- In `mode-full`, include `<div class="doc-running-title">报告简称（年份）</div>` at the top of `<body>` so `@bottom-left` prints the subtle footer automatically.
-- Use `<table class="editorial">` for structured comparisons (hairline rules only, no zebra striping).
-- Always keep `text-align: left` (never `justify` on narrow CJK/Latin mixed columns) and `font-variant-numeric: lining-nums tabular-nums` (already set in `report.css`).
+### 3. Assemble Self-Contained HTML with `styles/report.css`
+- Inline `<skill_dir>/styles/report.css` so the HTML renders identically anywhere.
+- **Chromium Footer Compatibility**: Headless Chrome does not reliably support CSS `string-set`. Set the subtle bottom-left running title directly inside a `<style>` block in `mode-full`:
+  ```css
+  @page { @bottom-left { content: "报告简称（年份）"; } }
+  ```
+- **Inline Code & Proper Nouns**: Use `<code>` / `.mono` (sized at `0.88em` in `report.css` to match CJK/Latin x-height) only for commands, paths, or hostnames. Ordinary technical terms (e.g., `HDFS`, `Spark`, API names in prose) read cleaner in the native serif font.
+- Use `<table class="editorial">` for structured comparisons (generous column gutters, hairline rules only). Keep `text-align: left` and `font-variant-numeric: lining-nums tabular-nums`.
 
 ### 4. Render & Visually Inspect (`scripts/render.py`)
-Compile to PDF via local Chrome/Chromium/Edge:
+Compile to PDF via local Chrome/Chromium/Edge and export page previews:
 
 ```bash
 python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
 ```
 
-- `--preview` exports PNGs of every page next to the PDF (using `uv run --with pypdfium2` when available).
-- **Mandatory visual check**: Inspect every rendered page image before delivering. Check for:
-  1. Label overlap or clipping in charts
+- **Mandatory visual check**: Inspect every rendered page PNG before delivering. Check for:
+  1. Chart label overlap, clipping, or visual clutter
   2. Single-character widows on the last line of paragraphs or table cells
-  3. Awkward half-empty pages or unintended trailing blank pages
-- Fix any defect in HTML/JSON, re-render, and confirm clean.
+  3. Cramped table columns or awkward half-empty / trailing pages
+- Fix any defect, re-render, and confirm clean.
 
 ## Typography Note
 `report.css` prioritizes **`Source Han Serif SC VF`** (Adobe/Google open-source variable serif with harmonized Latin & lining numerals) and falls back gracefully to `Charter` + `Songti SC`. On macOS, install once with:
