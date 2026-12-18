@@ -1,0 +1,477 @@
+/* ==========================================================================
+   clean-report v0.1.0 — Minimalist Editorial Report Stylesheet
+   Two modes:
+     1. Full multi-page report  (<body class="mode-full">)
+     2. 1-page key findings     (<body class="mode-summary">)
+   Single brand accent override:
+     :root { --accent: #C85F3C; --accent-dark: #8E3D23; --accent-soft: #D99577; }
+   ========================================================================== */
+
+:root {
+  --accent: #C85F3C;
+  --accent-dark: #8E3D23;
+  --accent-soft: #D99577;
+
+  --ink-strong: #121211;
+  --ink: #1F1E1C;
+  --ink-muted: #5C5952;
+  --ink-faint: #8E8A82;
+
+  --paper: #FFFFFF;
+  --cover-bg: #EFECE4;
+  --mat-bg: #EAE6DC;
+  --canvas-bg: #FAF9F6;
+  --rule: #E5E1D8;
+  --rule-strong: #BEB9AE;
+
+  --font-serif: "Source Han Serif SC VF", "Source Han Serif SC", "Noto Serif CJK SC", "Charter", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ========================== MODE 1: FULL REPORT ========================== */
+
+@page {
+  size: 8.5in 11in;
+  margin: 0.88in 0.82in 0.85in 0.82in;
+  @bottom-left {
+    content: string(doc-title);
+    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 8pt;
+    color: #8E8A82;
+    vertical-align: bottom;
+    padding-bottom: 0.28in;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 8pt;
+    color: #8E8A82;
+    vertical-align: bottom;
+    padding-bottom: 0.28in;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+.doc-running-title {
+  string-set: doc-title content();
+  display: none;
+}
+
+/* Cover Page (Full Mode) */
+.cover {
+  width: 8.5in;
+  height: 11in;
+  background: var(--cover-bg);
+  padding: 1.05in 1.15in 0.92in 1.15in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+}
+
+.cover-mark {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 26px;
+}
+
+.cover-org {
+  font-family: var(--font-sans);
+  font-size: 12.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-strong);
+  margin-bottom: 34px;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 35pt;
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--ink-strong);
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.cover-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  margin-bottom: 22px;
+}
+
+.cover-subtitle {
+  font-family: var(--font-serif);
+  font-size: 13pt;
+  font-weight: 400;
+  line-height: 1.68;
+  color: #2E2D2A;
+  max-width: 5.4in;
+  margin-bottom: 70px;
+}
+
+.cover-meta-label {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-bottom: 4px;
+}
+
+.cover-meta-value {
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  color: #363532;
+}
+
+.cover-bottom {
+  max-width: 5.8in;
+}
+
+.cover-bottom-title {
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-bottom: 8px;
+}
+
+.cover-bottom-text {
+  font-family: var(--font-sans);
+  font-size: 8.2pt;
+  line-height: 1.66;
+  color: var(--ink-muted);
+}
+
+/* Narrow Centered Prose Column (Text is Text) */
+.prose-col {
+  width: 5.35in;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prose-col p {
+  font-family: var(--font-serif);
+  font-size: 10.4pt;
+  font-weight: 400;
+  line-height: 1.84;
+  color: var(--ink);
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.prose-col p strong {
+  font-weight: 650;
+  color: var(--ink-strong);
+}
+
+.prose-col h2 {
+  font-family: var(--font-serif);
+  font-size: 16pt;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-strong);
+  margin-top: 26px;
+  margin-bottom: 14px;
+  break-after: avoid;
+}
+
+.prose-col h2.first-heading {
+  margin-top: 0;
+}
+
+.prose-col h3 {
+  font-family: var(--font-sans);
+  font-size: 10.2pt;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-top: 20px;
+  margin-bottom: 9px;
+  break-after: avoid;
+}
+
+.prose-col ul {
+  margin: 4px 0 18px 18px;
+  padding: 0;
+}
+
+.prose-col li {
+  font-family: var(--font-serif);
+  font-size: 10.3pt;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 12px;
+  padding-left: 4px;
+  text-align: left;
+}
+
+.prose-col li strong {
+  font-weight: 650;
+  color: var(--ink-strong);
+}
+
+.section-break {
+  page-break-before: always;
+}
+
+/* Wide Figure Frame — Double Warm Mat (Charts are Charts) */
+.figure-wrap {
+  width: 6.84in;
+  margin: 22px auto 26px auto;
+  break-inside: avoid;
+}
+
+.figure-mat {
+  background: var(--mat-bg);
+  border-radius: 10px;
+  padding: 9px;
+}
+
+.figure-canvas {
+  background: var(--canvas-bg);
+  border-radius: 6px;
+  padding: 18px 20px 14px 20px;
+}
+
+.figure-inner-title {
+  font-family: var(--font-sans);
+  font-size: 8.8pt;
+  font-weight: 600;
+  color: #3E3C38;
+  margin-bottom: 10px;
+}
+
+.figure-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.figure-caption {
+  font-family: var(--font-sans);
+  font-size: 8.1pt;
+  line-height: 1.58;
+  color: #46433E;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.figure-caption strong {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+/* Minimalist Hairline Table (Zero Zebra Stripes, Zero Colored Headers) */
+.table-wrap {
+  width: 6.84in;
+  margin: 18px auto 24px auto;
+  break-inside: avoid;
+}
+
+.table-title {
+  font-family: var(--font-sans);
+  font-size: 8.8pt;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-bottom: 10px;
+}
+
+table.editorial {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 8.3pt;
+  line-height: 1.56;
+  color: #2A2926;
+}
+
+table.editorial thead th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-strong);
+  padding: 7px 10px 8px 0;
+  border-top: 1.2px solid var(--ink-strong);
+  border-bottom: 0.8px solid var(--rule-strong);
+  vertical-align: bottom;
+}
+
+table.editorial tbody td {
+  padding: 9px 10px 9px 0;
+  border-bottom: 0.6px solid var(--rule);
+  vertical-align: top;
+}
+
+table.editorial tbody tr:last-child td {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+table.editorial td.col-name {
+  font-weight: 600;
+  color: var(--ink-strong);
+  white-space: nowrap;
+}
+
+/* Methodology & Limitations Endnote */
+.end-note {
+  width: 5.35in;
+  margin: 26px auto 0 auto;
+  padding-top: 14px;
+  border-top: 0.75px solid #DED9CE;
+}
+
+.end-note h3 {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-bottom: 8px;
+}
+
+.end-note p {
+  font-family: var(--font-sans);
+  font-size: 8.2pt;
+  line-height: 1.66;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+/* ========================== MODE 2: 1-PAGE SUMMARY ========================== */
+
+body.mode-summary {
+  width: 8.5in;
+  height: 11in;
+  overflow: hidden;
+}
+
+.summary-page {
+  width: 8.5in;
+  height: 11in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--paper);
+}
+
+.summary-header {
+  background: var(--cover-bg);
+  padding: 0.40in 0.56in 0.32in 0.56in;
+}
+
+.summary-org {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-strong);
+  margin-bottom: 12px;
+}
+
+.summary-title {
+  font-family: var(--font-serif);
+  font-size: 26pt;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-strong);
+  margin-bottom: 8px;
+}
+
+.summary-subtitle {
+  font-family: var(--font-sans);
+  font-size: 11pt;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.summary-main {
+  flex: 1;
+  padding: 0.26in 0.56in 0.14in 0.56in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: 2.38in 1fr;
+  gap: 0.28in;
+  align-items: start;
+}
+
+.summary-prose {
+  font-family: var(--font-serif);
+  font-size: 9.1pt;
+  line-height: 1.64;
+  color: var(--ink);
+  text-align: left;
+  padding-top: 2px;
+}
+
+.summary-prose strong {
+  font-weight: 650;
+  color: var(--ink-strong);
+}
+
+.summary-card {
+  background: var(--canvas-bg);
+  border: 0.75px solid #E8E4DB;
+  border-radius: 7px;
+  padding: 10px 14px 8px 14px;
+}
+
+.summary-card-title {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-bottom: 5px;
+}
+
+.summary-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.summary-card-note {
+  font-family: var(--font-sans);
+  font-size: 6.7pt;
+  line-height: 1.4;
+  color: #7D7970;
+  margin-top: 5px;
+}
+
+.summary-footer {
+  padding: 0.10in 0.56in 0.26in 0.56in;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  color: var(--ink-faint);
+}
