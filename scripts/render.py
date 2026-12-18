@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-clean-report v0.1.0 — Zero-dependency Headless Chrome/Edge PDF renderer.
+clean-report — Headless Chrome/Edge PDF renderer and page preview exporter.
 
 Usage:
   python3 render.py report.html -o report.pdf
@@ -13,6 +13,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 BROWSER_CANDIDATES = {
@@ -32,8 +33,8 @@ BROWSER_CANDIDATES = {
     "Windows": [
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
         r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
-        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
         r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     ],
 }
 
@@ -59,22 +60,30 @@ def find_browser() -> str:
 
 def export_previews(pdf_path: Path, preview_dir: Path, scale: float = 1.5) -> int:
     preview_dir.mkdir(parents=True, exist_ok=True)
+    # Remove stale page previews from prior renders
+    for stale in preview_dir.glob("page_*.png"):
+        stale.unlink(missing_ok=True)
+
     uv = shutil.which("uv")
     code = (
-        "import pypdfium2 as pdfium, sys; "
-        f"pdf = pdfium.PdfDocument(r'{pdf_path}'); "
-        "print(len(pdf)); "
-        f"[pdf[i].render(scale={scale}).to_pil().save(r'{preview_dir}' + f'/page_{{i+1}}.png') for i in range(len(pdf))]"
+        "import os, sys, pypdfium2 as pdfium; "
+        "pdf_path, out_dir, scale = sys.argv[1], sys.argv[2], float(sys.argv[3]); "
+        "pdf = pdfium.PdfDocument(pdf_path); "
+        "n = len(pdf); "
+        "[pdf[i].render(scale=scale).to_pil().save(os.path.join(out_dir, f'page_{i+1}.png')) for i in range(n)]; "
+        "print(n)"
     )
     if uv:
-        cmd = [uv, "run", "--with", "pypdfium2", "python3", "-c", code]
+        cmd = [uv, "run", "--with", "pypdfium2", "python3", "-c", code, str(pdf_path), str(preview_dir), str(scale)]
     else:
-        cmd = [sys.executable, "-c", code]
+        cmd = [sys.executable, "-c", code, str(pdf_path), str(preview_dir), str(scale)]
 
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
-        print("Warning: preview export skipped (install uv or pypdfium2 to enable --preview).", file=sys.stderr)
-        return -1
+        sys.exit(
+            "Error: preview export failed (install `uv` or `pypdfium2` + `pillow` to enable --preview).\n"
+            f"{proc.stderr.strip()}"
+        )
     return int(proc.stdout.strip().splitlines()[-1])
 
 
@@ -94,18 +103,28 @@ def main():
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
 
     browser = find_browser()
-    cmd = [
-        browser,
-        "--headless=new",
-        "--disable-gpu",
-        "--no-pdf-header-footer",
-        f"--print-to-pdf={pdf_path}",
-        html_path.as_uri(),
-    ]
 
-    proc = subprocess.run(cmd, capture_output=True, text=True)
-    if proc.returncode != 0 or not pdf_path.exists():
-        sys.exit(f"Error: PDF render failed (exit {proc.returncode}).\n{proc.stderr}")
+    # Render to a temporary file first, then atomically replace target to avoid false positives from stale PDFs
+    fd, tmp_name = tempfile.mkstemp(prefix=".clean_report_", suffix=".pdf", dir=str(pdf_path.parent))
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+
+    try:
+        cmd = [
+            browser,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-pdf-header-footer",
+            f"--print-to-pdf={tmp_path}",
+            html_path.as_uri(),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0 or not tmp_path.exists() or tmp_path.stat().st_size == 0:
+            sys.exit(f"Error: PDF render failed (exit {proc.returncode}).\n{proc.stderr.strip()}")
+        os.replace(tmp_path, pdf_path)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
 
     size_kb = pdf_path.stat().st_size / 1024
     print(f"OK: {pdf_path} ({size_kb:.1f} KB)")
@@ -113,8 +132,7 @@ def main():
     if args.preview:
         pdir = Path(args.preview_dir).resolve() if args.preview_dir else pdf_path.parent / "preview"
         pages = export_previews(pdf_path, pdir)
-        if pages > 0:
-            print(f"Previews: {pages} page(s) -> {pdir}")
+        print(f"Previews: {pages} page(s) -> {pdir}")
 
 
 if __name__ == "__main__":

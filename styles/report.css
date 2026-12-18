@@ -1,5 +1,5 @@
 /* ==========================================================================
-   clean-report v0.2.0 — Minimalist Editorial Report Stylesheet
+   clean-report — Minimalist Editorial Report Stylesheet
    Two modes:
      1. Full multi-page report  (<body class="mode-full">)
      2. 1-page key findings     (<body class="mode-summary">)
@@ -25,7 +25,7 @@
   --rule-strong: #BEB9AE;
 
   --font-serif: "Source Han Serif SC VF", "Source Han Serif SC", "Noto Serif CJK SC", "Charter", "Songti SC", "STSong", Georgia, serif;
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SF Mono", "Menlo", "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -204,6 +204,8 @@ html, body {
   color: var(--ink);
   margin-bottom: 15px;
   text-align: left;
+  orphans: 2;
+  widows: 2;
 }
 
 .prose-col p strong {
@@ -301,6 +303,8 @@ html, body {
   margin-bottom: 12px;
   padding-left: 4px;
   text-align: left;
+  orphans: 2;
+  widows: 2;
 }
 
 .prose-col li strong {
@@ -364,7 +368,6 @@ html, body {
 .table-wrap {
   width: 6.84in;
   margin: 18px auto 24px auto;
-  break-inside: avoid;
 }
 
 .table-title {
@@ -373,6 +376,7 @@ html, body {
   font-weight: 600;
   color: var(--ink-strong);
   margin-bottom: 10px;
+  break-after: avoid;
 }
 
 table.editorial {
@@ -382,6 +386,14 @@ table.editorial {
   font-size: 8.3pt;
   line-height: 1.56;
   color: #2A2926;
+}
+
+table.editorial thead {
+  display: table-header-group;
+}
+
+table.editorial tbody tr {
+  break-inside: avoid;
 }
 
 table.editorial thead th {
@@ -461,13 +473,12 @@ table.editorial td.col-name {
 
 body.mode-summary {
   width: 8.5in;
-  height: 11in;
-  overflow: hidden;
+  min-height: 11in;
 }
 
 .summary-page {
   width: 8.5in;
-  height: 11in;
+  min-height: 11in;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
