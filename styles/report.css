@@ -35,6 +35,10 @@ code, .mono {
   letter-spacing: -0.01em;
 }
 
+h2 code, h3 code, strong code {
+  font-weight: 500;
+}
+
 .cmd-block {
   background: var(--canvas-bg);
   border-left: 2px solid var(--accent);
@@ -232,9 +236,60 @@ html, body {
   break-after: avoid;
 }
 
-.prose-col ul {
-  margin: 4px 0 18px 18px;
+.prose-col ul,
+.prose-col ol {
+  margin: 4px 0 18px 20px;
   padding: 0;
+}
+
+.section-kicker {
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-top: 26px;
+  margin-bottom: 4px;
+  break-after: avoid;
+}
+
+.section-kicker.first-kicker {
+  margin-top: 0;
+}
+
+.section-kicker + h2 {
+  margin-top: 0;
+}
+
+.wide-col {
+  width: 6.84in;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wide-col h2 {
+  font-family: var(--font-serif);
+  font-size: 16pt;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-strong);
+  margin-top: 24px;
+  margin-bottom: 10px;
+  break-after: avoid;
+}
+
+.wide-col h2.first-heading,
+.wide-col .section-kicker + h2 {
+  margin-top: 0;
+}
+
+.wide-col p {
+  font-family: var(--font-serif);
+  font-size: 10pt;
+  line-height: 1.76;
+  color: var(--ink);
+  margin-bottom: 14px;
+  text-align: left;
 }
 
 .prose-col li {
@@ -379,6 +434,10 @@ table.editorial td.col-name {
   margin: 26px auto 0 auto;
   padding-top: 14px;
   border-top: 0.75px solid #DED9CE;
+}
+
+.end-note.wide {
+  width: 6.84in;
 }
 
 .end-note h3 {

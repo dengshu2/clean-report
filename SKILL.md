@@ -9,9 +9,9 @@ Produce calm, high-trust editorial PDF reports modeled on modern research lab pu
 
 ## Guiding First Principles
 
-1. **Maximize Data-Ink Ratio (Tufte)**: Every mark on the page must carry meaning. Strip chartjunk—no dark hero banners, KPI dashboard cards, colored callout boxes, drop shadows, zebra stripes, or top running headers. Prefer direct labels next to data over detached legends.
+1. **Maximize Data-Ink & Media Hierarchy (Tufte)**: Every mark on the page must carry meaning. Strip chartjunk—no dark hero banners, KPI dashboard cards, colored callout boxes, drop shadows, zebra stripes, or top running headers. Prefer direct labels next to data over detached legends. Follow a strict **Chart → Prose → Table** hierarchy: use a vector chart for any comparison, trend, or distribution; use prose or bold-lead lists for plans, issues, or timelines; treat tables as a **last resort** strictly for exact lookup reference (usually in an appendix).
 2. **Conclusion First (Minto)**: Lead every section and key paragraph with a **bold assertion sentence** (`<strong>...</strong>`), followed by crisp evidence. A busy reader scanning only bold leads should grasp the full argument in 30 seconds.
-3. **Active Whitespace & Comfortable Measure (Bringhurst / Butterick)**: Text is text—keep prose in a narrow centered serif column (`5.35in`, ~30–38 CJK chars/line). Charts are charts—frame them in the wide double warm mat (`6.84in`, `.figure-mat > .figure-canvas`). Tables hold scannable phrases and numbers (1–2 lines per cell), never dense prose paragraphs.
+3. **Active Whitespace, Single-Column Flow & Continuity (Bringhurst / Butterick)**: Text is text—keep prose and cover metadata in a calm **single-column vertical flow** (`5.35in`, ~30–38 CJK chars/line); never force multi-column metadata grids or 4-column KPI strips that squeeze text into awkward line wraps. Charts are charts—frame them in the wide double warm mat (`6.84in`, `.figure-mat > .figure-canvas`). Never place a bare table or chart directly under a heading—always lead with a brief framing paragraph. Tables hold scannable phrases and numbers (1–2 lines per cell), never dense prose paragraphs.
 4. **Clear, Jargon-Free Prose (Zinsser)**: Clarity is half of visual elegance. Before typesetting, distill clunky jargon, literal translations, and internal slang into plain, accurate language (keep exact data definitions and original terms in parentheses only when needed). Respect verbatim wording only if the user explicitly asks not to edit the text.
 
 ## Visual Baseline (Restrained Defaults)
@@ -23,9 +23,11 @@ Produce calm, high-trust editorial PDF reports modeled on modern research lab pu
 
 ## Workflow (4 Steps)
 
-### 1. Clarify Prose & Structure
+### 1. Clarify Prose & Structure (Extract Facts, Discard Form)
+- When refactoring an existing PDF, deck, or doc, **discard its original pages, tables, and multi-column layouts first**—extract only the raw facts, numbers, and core claims, then design the narrative from scratch.
 - Confirm whether the user wants a **1-page summary**, a **multi-page full report**, or **both**.
-- Edit for clarity and narrative rhythm first: assertion-first paragraphs, concise scannable table cells, and an honest closing **调研口径与局限性说明** (never fabricate raw empirical logs).
+- Edit for clarity and narrative rhythm first: assertion-first paragraphs, concise scannable appendix tables, and an honest closing **调研口径与局限性说明** (never fabricate raw empirical logs).
+- Use `.section-break` sparingly (typically only before appendices or major thematic shifts) so pages flow naturally without half-empty trailing pages.
 
 ### 2. Design Unified Vector Charts (Free-Form SVG or `scripts/chart.py`)
 - Choose whatever chart form best reveals the data—do **not** force data into a preset template if a custom vector SVG tells the story cleaner.
@@ -42,7 +44,7 @@ Produce calm, high-trust editorial PDF reports modeled on modern research lab pu
   ```css
   @page { @bottom-left { content: "报告简称（年份）"; } }
   ```
-- **Inline Code & Proper Nouns**: Use `<code>` / `.mono` (sized at `0.88em` in `report.css` to match CJK/Latin x-height) only for commands, paths, or hostnames. Ordinary technical terms (e.g., `HDFS`, `Spark`, API names in prose) read cleaner in the native serif font.
+- **Inline Code & Proper Nouns**: Use `<code>` / `.mono` (sized at `0.88em` in `report.css` to match CJK/Latin x-height) only for commands, paths, or config flags. Ordinary technical terms, queue names, or job names in headings and sans-serif tables read cleaner in the container's native font without introducing a third font family.
 - Use `<table class="editorial">` for structured comparisons (generous column gutters, hairline rules only). Keep `text-align: left` and `font-variant-numeric: lining-nums tabular-nums`.
 
 ### 4. Render & Visually Inspect (`scripts/render.py`)
