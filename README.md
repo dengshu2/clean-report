@@ -10,7 +10,7 @@
 - **双形态覆盖**：
   - **精简版（1 页核心发现）**：左文右图非对称一页纸，适合老板与团队快速扫读；
   - **详版（多页深度研报）**：暖石极简封面（单列纵向元信息）+ `5.35in` 居中窄栏正文 + `6.84in` 宽栏双层暖框矢量图表 + `.wide-col` 附录查表区 + 结尾口径边界说明。
-- **双端统一的开源字体栈**：优先采用免费开源、气质轻盈且跨平台一致的组合——**思源宋体可变版（`Source Han Serif SC VF`）**（正文衬线，开启等高齐线数字 `lining-nums tabular-nums`）+ **鸿蒙黑体（`HarmonyOS Sans SC`）**（图表/表格/眉标/页脚无衬线）+ **`IBM Plex Mono`**（行内代码与路径等宽）；未安装时自动平滑回退至 `Noto Sans SC` / `PingFang SC` / `SF Mono` / `Cascadia Mono` / `Microsoft YaHei`。
+- **双端统一的开源字体栈**：优先采用免费开源、气质轻盈且跨平台一致的组合——**思源宋体可变版（`Source Han Serif SC VF`）**（正文衬线，开启等高齐线数字 `lining-nums tabular-nums`）+ **鸿蒙黑体（`HarmonyOS Sans` + `HarmonyOS Sans SC`）**（西文原版优先字偶距更舒展，用于图表/表格/眉标/页脚无衬线）+ **`IBM Plex Mono`**（行内代码与路径等宽）；未安装时自动平滑回退至 `Noto Sans SC` / `PingFang SC` / `SF Mono` / `Cascadia Mono` / `Microsoft YaHei`。
 - **图表统一而不设限**：只约束视觉语法（暖灰细线、克制基线、单主色、直接标注），由模型按数据核心张力直接生成最贴切的矢量 SVG，不维护笨重的内置图表引擎。
 
 ## 目录结构
@@ -59,7 +59,7 @@ ln -s ~/code/clean-report ~/.claude/skills/clean-report
 
 - **macOS**：
   ```bash
-  brew install --cask font-source-han-serif-vf font-harmonyos-sans-sc font-ibm-plex-mono
+  brew install --cask font-source-han-serif-vf font-harmonyos-sans font-harmonyos-sans-sc font-ibm-plex-mono
   ```
 - **Windows**（下载后选中字体文件，**右键「为所有用户安装」**——不要仅手动复制到 `%LOCALAPPDATA%\Microsoft\Windows\Fonts`，不写注册表不会生效；「为所有用户安装」对无头 Chrome 最稳）：
   - **思源宋体 VF（衬线正文）**：[SourceHanSerifSC-VF.ttf](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/Variable/TTF/SourceHanSerifSC-VF.ttf)

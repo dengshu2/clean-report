@@ -33,6 +33,7 @@ code, .mono {
   font-family: var(--font-mono);
   font-size: 0.88em;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 
 h2 code, h3 code, strong code {
@@ -293,7 +294,9 @@ html, body {
   line-height: 1.76;
   color: var(--ink);
   margin-bottom: 14px;
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  line-break: strict;
 }
 
 .prose-col li {

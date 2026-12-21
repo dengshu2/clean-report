@@ -53,17 +53,17 @@ python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
 
 - **Mandatory visual check**: Inspect every rendered page PNG before delivering. Check for:
   1. Chart label overlap, clipping, tiny illegible Latin/mono text, or visual clutter
-  2. Single-character widows on the last line of paragraphs/table cells, or awkward mid-word line breaks in CJK headings and hyphenated proper nouns
+  2. Single-character widows on the last line of paragraphs/table cells, awkward mid-word line breaks in CJK headings and hyphenated proper nouns, or overly stretched lines in justified prose/lists caused by long English tokens or `<code>` paths wrapping to the next line
   3. Cramped table columns, awkward trailing pages, or `mode-summary` overflowing past 1 page
 - Fix any defect, re-render, and confirm clean.
 
 ## Typography Note
-`report.css` uses a unified cross-platform open-source font trio so macOS and Windows render identical glyph metrics and pagination: **`Source Han Serif SC VF`** (serif prose), **`HarmonyOS Sans SC`** (sans-serif charts/tables/labels/footer), and **`IBM Plex Mono`** (inline code & paths), falling back gracefully to `Noto Sans SC` / `PingFang SC` / `SF Mono` / `Cascadia Mono` / `Microsoft YaHei`.
+`report.css` uses a unified cross-platform open-source font trio so macOS and Windows render identical glyph metrics and pagination: **`Source Han Serif SC VF`** (serif prose), **`HarmonyOS Sans` + `HarmonyOS Sans SC`** (Latin-first sans-serif for charts/tables/labels/footer), and **`IBM Plex Mono`** (inline code & paths), falling back gracefully to `Noto Sans SC` / `PingFang SC` / `SF Mono` / `Cascadia Mono` / `Microsoft YaHei`.
 
-On macOS, install all three once with:
+On macOS, install them once with:
 
 ```bash
-brew install --cask font-source-han-serif-vf font-harmonyos-sans-sc font-ibm-plex-mono
+brew install --cask font-source-han-serif-vf font-harmonyos-sans font-harmonyos-sans-sc font-ibm-plex-mono
 ```
 
 For Windows download links and the "Install for all users" note, see `README.md`.
