@@ -26,7 +26,9 @@ clean-report/
 
 ## 安装与跨机同步
 
-### 1. 克隆并链接到 Agent Skill 目录
+### 1. 克隆并注册到 Agent Skill
+
+**macOS / Linux**：克隆后用符号链接挂载即可。
 
 ```bash
 git clone git@github.com:dengshu2/clean-report.git ~/code/clean-report
@@ -38,16 +40,32 @@ ln -s ~/code/clean-report ~/.gemini/config/skills/clean-report
 ln -s ~/code/clean-report ~/.claude/skills/clean-report
 ```
 
+**Windows**：Antigravity 在 Windows 上不会加载通过 Junction（目录联接）挂载的 Skill，推荐使用 `~/.gemini/config/skills.json` 显式注册本地仓库（保留代码在常用工作目录，方便双端 `git pull` / `push`）：
+
+```json
+{
+  "entries": [
+    {
+      "path": "~/Documents/cowork",
+      "include_only": ["clean-report"]
+    }
+  ]
+}
+```
+
+> 如仅在本机使用、不想维护 `skills.json`，也可直接将仓库克隆为实体目录：`~/.gemini/config/skills/clean-report`。
+
 ### 2. 安装思源宋体（推荐，一次安装永久生效）
 
-```bash
-# macOS
-brew install --cask font-source-han-serif-vf
-```
+- **macOS**：
+  ```bash
+  brew install --cask font-source-han-serif-vf
+  ```
+- **Windows**：从 Adobe 官方仓库下载单文件可变字体 [SourceHanSerifSC-VF.ttf](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/Variable/TTF/SourceHanSerifSC-VF.ttf)，右键「安装」（或注册至 `%LOCALAPPDATA%\Microsoft\Windows\Fonts`）。
 
 ## 命令行单独使用
 
 ```bash
-# 渲染 HTML 为 PDF 并导出每页预览 PNG（自动清理旧预览图）
+# 渲染 HTML 为 PDF 并导出每页预览 PNG（自动清理旧预览图；Windows 可用 python）
 python3 scripts/render.py report.html -o report.pdf --preview
 ```
