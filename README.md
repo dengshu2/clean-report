@@ -1,6 +1,6 @@
 # clean-report
 
-> **v0.2.1** · Minimalist, big-tech editorial PDF research reports & 1-page executive summaries as an AI Agent Skill.
+> **v0.2.2** · Minimalist, big-tech editorial PDF research reports & 1-page executive summaries as an AI Agent Skill.
 
 受前沿 AI 研究院（如 Anthropic）官方研报与四大信息设计经典原则（Tufte 数据墨水比、Minto 结论先行、Bringhurst/Butterick 版式呼吸感、Zinsser 清晰无黑话写作）启发：**文字是文字，图表是图表**——不做花哨的深色封面与 KPI 卡片堆砌，也不靠僵硬模板限制大模型发挥，只提供克制的视觉底座与核心方向。
 
@@ -10,7 +10,7 @@
 - **双形态覆盖**：
   - **精简版（1 页核心发现）**：左文右图非对称一页纸，适合老板与团队快速扫读；
   - **详版（多页深度研报）**：暖石极简封面（单列纵向元信息）+ `5.35in` 居中窄栏正文 + `6.84in` 宽栏双层暖框矢量图表 + `.wide-col` 附录查表区 + 结尾口径边界说明。
-- **协调的中英衬线排版**：优先采用免费开源的 **思源宋体可变字重（`Source Han Serif SC VF`）**，开启等高齐线数字（`lining-nums tabular-nums`），未安装时自动回退至 `Noto Serif CJK SC` / `Charter` + `Songti SC`。
+- **双端统一的开源字体栈**：优先采用免费开源、气质轻盈且跨平台一致的组合——**思源宋体可变版（`Source Han Serif SC VF`）**（正文衬线，开启等高齐线数字 `lining-nums tabular-nums`）+ **鸿蒙黑体（`HarmonyOS Sans SC`）**（图表/表格/眉标/页脚无衬线）+ **`IBM Plex Mono`**（行内代码与路径等宽）；未安装时自动平滑回退至 `Noto Sans SC` / `PingFang SC` / `SF Mono` / `Cascadia Mono` / `Microsoft YaHei`。
 - **图表统一而不设限**：只约束视觉语言（暖灰网格、L 轴、单主色、直接标注），由模型按数据形态直接生成最贴切的矢量 SVG，不维护笨重的内置图表引擎。
 
 ## 目录结构
@@ -21,7 +21,7 @@ clean-report/
 ├── styles/report.css  # 唯一核心样式表（双形态 + 字体与分页基线）
 ├── scripts/render.py  # 跨平台 Chrome/Edge PDF 渲染 + 预览图导出
 ├── README.md
-└── VERSION            # 0.2.1
+└── VERSION            # 0.2.2
 ```
 
 ## 安装与跨机同步
@@ -46,22 +46,25 @@ ln -s ~/code/clean-report ~/.claude/skills/clean-report
 {
   "entries": [
     {
-      "path": "~/Documents/cowork",
+      "path": "~/code",
       "include_only": ["clean-report"]
     }
   ]
 }
 ```
 
-> 如仅在本机使用、不想维护 `skills.json`，也可直接将仓库克隆为实体目录：`~/.gemini/config/skills/clean-report`。
+> **注意**：`path` 必须填仓库的**父目录**（Antigravity 会扫描该目录下的一层子目录并用 `include_only` 匹配目录名），不要直接填成 `~/code/clean-report`。如仅在本机使用、不想维护 `skills.json`，也可直接将仓库克隆为实体目录：`~/.gemini/config/skills/clean-report`。
 
-### 2. 安装思源宋体（推荐，一次安装永久生效）
+### 2. 安装跨端统一字体（推荐，一次安装双端 1:1 对齐）
 
 - **macOS**：
   ```bash
-  brew install --cask font-source-han-serif-vf
+  brew install --cask font-source-han-serif-vf font-harmonyos-sans-sc font-ibm-plex-mono
   ```
-- **Windows**：从 Adobe 官方仓库下载单文件可变字体 [SourceHanSerifSC-VF.ttf](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/Variable/TTF/SourceHanSerifSC-VF.ttf)，右键「安装」（或注册至 `%LOCALAPPDATA%\Microsoft\Windows\Fonts`）。
+- **Windows**（下载后选中字体文件，**右键「为所有用户安装」**——不要仅手动复制到 `%LOCALAPPDATA%\Microsoft\Windows\Fonts`，不写注册表不会生效；「为所有用户安装」对无头 Chrome 最稳）：
+  - **思源宋体 VF（衬线正文）**：[SourceHanSerifSC-VF.ttf](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/Variable/TTF/SourceHanSerifSC-VF.ttf)
+  - **鸿蒙黑体（无衬线图表/表格/页脚）**：[HarmonyOS-Sans.zip](https://developer.huawei.com/images/download/next/HarmonyOS-Sans.zip)（解压后进入 `HarmonyOS Sans/HarmonyOS_SansSC/`，安装全部 `.ttf`）
+  - **IBM Plex Mono（等宽代码/路径）**：[ibm-plex-mono.zip](https://github.com/IBM/plex/releases/download/%40ibm%2Fplex-mono%402.5.0/ibm-plex-mono.zip)（解压后进入 `fonts/complete/otf/` 或 `ttf/` 安装常用字重）
 
 ## 命令行单独使用
 

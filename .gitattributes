@@ -2,3 +2,6 @@
 *.md text eol=lf
 *.css text eol=lf
 *.py text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.svg text eol=lf

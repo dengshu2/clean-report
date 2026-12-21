@@ -35,8 +35,24 @@ BROWSER_CANDIDATES = {
         r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
         r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe",
     ],
 }
+
+
+def _browser_candidates(sys_name: str) -> list[str]:
+    candidates = list(BROWSER_CANDIDATES.get(sys_name, []))
+    if sys_name == "Windows":
+        local_app_data = os.environ.get("LOCALAPPDATA")
+        if local_app_data:
+            base = Path(local_app_data)
+            candidates.extend([
+                str(base / "Google" / "Chrome" / "Application" / "chrome.exe"),
+                str(base / "Microsoft" / "Edge" / "Application" / "msedge.exe"),
+                str(base / "BraveSoftware" / "Brave-Browser" / "Application" / "brave.exe"),
+            ])
+        candidates.extend(["chrome", "msedge"])
+    return candidates
 
 
 def find_browser() -> str:
@@ -45,7 +61,7 @@ def find_browser() -> str:
         return env_bin
 
     sys_name = platform.system()
-    for cand in BROWSER_CANDIDATES.get(sys_name, []):
+    for cand in _browser_candidates(sys_name):
         if Path(cand).exists():
             return cand
         found = shutil.which(cand)
@@ -74,11 +90,25 @@ def export_previews(pdf_path: Path, preview_dir: Path, scale: float = 1.5) -> in
         "print(n)"
     )
     if uv:
-        cmd = [uv, "run", "--with", "pypdfium2", "python3", "-c", code, str(pdf_path), str(preview_dir), str(scale)]
+        cmd = [
+            uv,
+            "run",
+            "--no-project",
+            "--with",
+            "pypdfium2",
+            "--with",
+            "pillow",
+            "python",
+            "-c",
+            code,
+            str(pdf_path),
+            str(preview_dir),
+            str(scale),
+        ]
     else:
         cmd = [sys.executable, "-c", code, str(pdf_path), str(preview_dir), str(scale)]
 
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if proc.returncode != 0:
         sys.exit(
             "Error: preview export failed (install `uv` or `pypdfium2` + `pillow` to enable --preview).\n"
@@ -118,7 +148,7 @@ def main():
             f"--print-to-pdf={tmp_path}",
             html_path.as_uri(),
         ]
-        proc = subprocess.run(cmd, capture_output=True, text=True)
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if proc.returncode != 0 or not tmp_path.exists() or tmp_path.stat().st_size == 0:
             sys.exit(f"Error: PDF render failed (exit {proc.returncode}).\n{proc.stderr.strip()}")
         os.replace(tmp_path, pdf_path)

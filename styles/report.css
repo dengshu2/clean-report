@@ -24,9 +24,9 @@
   --rule: #E5E1D8;
   --rule-strong: #BEB9AE;
 
-  --font-serif: "Source Han Serif SC VF", "Source Han Serif SC", "Noto Serif CJK SC", "Charter", "Songti SC", "STSong", Georgia, serif;
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "SF Mono", "Menlo", "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Source Han Serif SC VF", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Charter", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "HarmonyOS Sans SC", "HarmonyOS Sans", "Source Han Sans SC VF", "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SF Mono", "Cascadia Mono", "Menlo", "Consolas", "HarmonyOS Sans SC", "HarmonyOS Sans", "Noto Sans SC", ui-monospace, monospace;
 }
 
 code, .mono {
@@ -75,7 +75,7 @@ html, body {
   margin: 0.88in 0.82in 0.85in 0.82in;
   @bottom-left {
     content: "";
-    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+    font-family: "HarmonyOS Sans SC", "HarmonyOS Sans", "Source Han Sans SC VF", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
     font-size: 8pt;
     color: #8E8A82;
     vertical-align: bottom;
@@ -83,7 +83,7 @@ html, body {
   }
   @bottom-right {
     content: counter(page);
-    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+    font-family: "HarmonyOS Sans SC", "HarmonyOS Sans", "Source Han Sans SC VF", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
     font-size: 8pt;
     color: #8E8A82;
     vertical-align: bottom;
@@ -348,6 +348,7 @@ html, body {
   width: 100%;
   height: auto;
   overflow: visible;
+  font-family: var(--font-sans);
 }
 
 .figure-caption {
@@ -565,6 +566,7 @@ body.mode-summary {
   width: 100%;
   height: auto;
   overflow: visible;
+  font-family: var(--font-sans);
 }
 
 .summary-card-note {

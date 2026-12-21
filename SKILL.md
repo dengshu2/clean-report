@@ -31,7 +31,7 @@ Produce calm, high-trust editorial PDF reports modeled on modern research lab pu
 
 ### 2. Design Unified Vector Charts (Free-Form Inline SVG)
 - Choose whatever chart form best reveals the data—write clean, purpose-built inline `<svg>` directly inside `.figure-canvas` (full mode) or `.summary-card` (summary mode). For complex datasets, use a short throwaway Python script to compute exact SVG coordinates rather than hand-estimating.
-- Keep all charts in a report visually unified: same warm-neutral palette (`#EAE6DD` gridlines, `#ABA69C` L-axes, `#7A766E` ticks, single `--accent` + muted grays), crisp sans-serif labels, and direct annotations.
+- Keep all charts in a report visually unified: same warm-neutral palette (`#EAE6DD` gridlines, `#ABA69C` L-axes, `#7A766E` ticks, single `--accent` + muted grays), crisp sans-serif labels, and direct annotations. `.figure-canvas svg` and `.summary-card svg` inherit `--font-sans` automatically—do **not** hardcode OS-specific font families (`PingFang SC`, `Microsoft YaHei`) inside inline SVG.
 
 ### 3. Assemble Self-Contained HTML with `styles/report.css`
 - Inline `<skill_dir>/styles/report.css` so the HTML renders identically anywhere.
@@ -46,6 +46,7 @@ Produce calm, high-trust editorial PDF reports modeled on modern research lab pu
 Compile to PDF via local Chrome/Chromium/Edge and export page previews:
 
 ```bash
+# Windows users can run `python` instead of `python3`
 python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
 ```
 
@@ -56,8 +57,12 @@ python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
 - Fix any defect, re-render, and confirm clean.
 
 ## Typography Note
-`report.css` prioritizes **`Source Han Serif SC VF`** (Adobe/Google open-source variable serif with harmonized Latin & lining numerals) and falls back gracefully to `Charter` + `Songti SC`. On macOS, install once with:
+`report.css` uses a unified cross-platform open-source font trio so macOS and Windows render identical glyph metrics and pagination: **`Source Han Serif SC VF`** (serif prose), **`HarmonyOS Sans SC`** (sans-serif charts/tables/labels/footer), and **`IBM Plex Mono`** (inline code & paths), falling back gracefully to `Noto Sans SC` / `PingFang SC` / `SF Mono` / `Cascadia Mono` / `Microsoft YaHei`.
+
+On macOS, install all three once with:
 
 ```bash
-brew install --cask font-source-han-serif-vf
+brew install --cask font-source-han-serif-vf font-harmonyos-sans-sc font-ibm-plex-mono
 ```
+
+For Windows download links and the "Install for all users" note, see `README.md`.
