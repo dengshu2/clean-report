@@ -1,27 +1,26 @@
 # clean-report
 
-> **v0.2.4** · Minimalist, big-tech editorial PDF research reports & 1-page executive summaries as an AI Agent Skill.
+> **v0.4.0** · Minimalist, big-tech editorial PDF reports, technical guides & 1-page executive summaries as an AI Agent Skill.
 
-受前沿 AI 研究院（如 Anthropic）官方研报与四大信息设计经典原则（Tufte 数据墨水比、Minto 结论先行、Bringhurst/Butterick 版式呼吸感、Zinsser 清晰无黑话写作）启发：**文字是文字，图表是图表**——不做花哨的深色封面与 KPI 卡片堆砌，也不靠僵硬模板限制大模型发挥，只提供克制的视觉底座与核心方向。
+受前沿 AI 研究院（如 Anthropic）官方研报与信息设计第一性原理启发：**三层解耦（设计参考 / 极简 Token 基元 / 确定性渲染底座）**——把审美呼吸感与排版自由交还给越来越强的模型，用正向原则与轻量物理底座稳住下限、释放上限。
 
-## 设计原则（最小引入）
+## 架构与设计理念
 
-- **轻量架构**：不需要 LaTeX、Quarto 或 WeasyPrint；核心渲染仅依赖 Python 3 标准库 + 本机 Chrome / Edge（推荐 Chromium 131+ 以支持页边距盒）。`--preview` 逐页巡检图导出可选依赖 `uv` 或 `pypdfium2` + `pillow`。
-- **双形态覆盖**：
-  - **精简版（1 页核心发现）**：左文右图非对称一页纸，适合老板与团队快速扫读；
-  - **详版（多页深度研报）**：暖石极简封面（单列纵向元信息）+ `5.35in` 居中窄栏正文 + `6.84in` 宽栏双层暖框矢量图表 + `.wide-col` 附录查表区 + 结尾口径边界说明。
-- **双端统一的开源字体栈**：优先采用免费开源、气质轻盈且跨平台一致的组合——**思源宋体可变版（`Source Han Serif SC VF`）**（正文衬线，开启等高齐线数字 `lining-nums tabular-nums`）+ **鸿蒙黑体（`HarmonyOS Sans` + `HarmonyOS Sans SC`）**（西文原版优先字偶距更舒展，用于图表/表格/眉标/页脚无衬线）+ **`IBM Plex Mono`**（行内代码与路径等宽）；未安装时自动平滑回退至 `Noto Sans SC` / `PingFang SC` / `SF Mono` / `Cascadia Mono` / `Microsoft YaHei`。
-- **图表统一而不设限**：只约束视觉语法（暖灰细线、克制基线、单主色、直接标注），由模型按数据核心张力直接生成最贴切的矢量 SVG，不维护笨重的内置图表引擎。
+- **开发期标杆与运行时解耦**：原版参考链接、实测留白密度与消融实验避坑记录统一收进 [`DESIGN.md`](DESIGN.md)（仅在迭代优化 Skill 本身时参考；日常生成 PDF 只加载 `SKILL.md`、`styles/report.css` 与 `scripts/render.py`）。
+- **Token 化极简原语（`styles/report.css`）**：从 671 行瘦身至精炼的 L1/L2 语义变量 + 少量高质感原语（暖石封面、`5.15in` 单栏窄正文、`6.72in` 全宽双层衬垫图框、细线表与 `.compact` 附录修饰、公式条及 1 页精简版骨架）；换主题只需覆写 3 个 `--accent*` 变量。
+- **零依赖诊断与文本层烟测（`scripts/render.py`）**：仅依赖 Python 3 标准库 + 本机 Chrome / Edge（推荐 Chromium 131+）。`--preview` 在导出逐页 PNG 的同时报告每页字数、稀疏页告警与 PDF `\ufffe` 文本层完整性告警（防本地 `@font-face` VF 字体引发的静默乱码；可选依赖 `uv` 或 `pypdfium2` + `pillow`）。
+- **双端统一的开源字体栈**：**思源宋体可变版（`Source Han Serif SC VF`）**（正文衬线，开启等高齐线数字）+ **鸿蒙黑体（`HarmonyOS Sans` + `HarmonyOS Sans SC`）**（图表/表格/页脚无衬线）+ **`IBM Plex Mono`**（代码/路径/公式等宽），未安装时自动平滑回退至系统字体。
 
 ## 目录结构
 
 ```text
 clean-report/
-├── SKILL.md           # Agent 审美宪章与四步工作流
-├── styles/report.css  # 唯一核心样式表（双形态 + 字体与分页基线）
-├── scripts/render.py  # 跨平台 Chrome/Edge PDF 渲染 + 预览图导出
+├── SKILL.md           # 运行时：正向引导原则与轻量四步工作流
+├── styles/report.css  # 运行时：L1/L2 设计 Token + 极简原子样式
+├── scripts/render.py  # 运行时：Chrome/Edge PDF 渲染 + 预览与完整性烟测
+├── DESIGN.md          # 开发期：原版标杆链接、留白基准与工程避坑档案
 ├── README.md
-└── VERSION            # 0.2.4
+└── VERSION            # 0.4.0
 ```
 
 ## 安装与跨机同步
@@ -69,6 +68,6 @@ ln -s ~/code/clean-report ~/.claude/skills/clean-report
 ## 命令行单独使用
 
 ```bash
-# 渲染 HTML 为 PDF 并导出每页预览 PNG（自动清理旧预览图；Windows 可用 python）
+# 渲染 HTML 为 PDF 并导出每页预览 PNG（自动清理旧预览图并检查文本层完整性；Windows 可用 python）
 python3 scripts/render.py report.html -o report.pdf --preview
 ```

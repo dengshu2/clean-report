@@ -1,0 +1,27 @@
+# clean-report Design Reference (Iteration Only)
+
+> **Scope note:** This file is **strictly for developing and iterating on the `clean-report` skill itself** across machines or future models. Normal PDF generation reads only `SKILL.md`, `styles/report.css`, and `scripts/render.py`.
+
+## North-Star Reference Publications
+
+- **Full Report (22 pages, Letter `612×792pt`)**: *Evidence from scaling agents at Anthropic* (The Anthropic Institute, 2026-12-15)
+  https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf
+- **1-Page Summary (Letter)**:
+  https://assets.claude.com/cf59910693c2c7a052a0ba62959907ca1ec2fcc3.pdf
+
+## Empirical Visual & Rhythm Benchmarks
+
+Measured directly from the official 22-page PDF (rendered by Chromium `Skia/PDF`):
+
+- **Density rhythm**: Chart-heavy pages carry roughly **470–654 English non-whitespace chars** (~180–260 Chinese chars equivalent); prose-heavy pages carry **~1,800–2,080 English chars** (~700–800 Chinese chars equivalent). Wide page-to-page variation (>120%) is a feature of calm editorial pacing.
+- **Cover anatomy**: Full-bleed warm stone (`#ECEBE4`), minimalist mark, organization line, generous serif title, single terracotta hairline rule, concise subtitle, and muted attribution at the foot.
+- **Interior rhythm**: Pure white paper, single narrow serif column (`~5.15in`), quiet bottom footer (left short title, right page number). Each figure sits alone inside a full-width sage-oatmeal outer mat (`#E5E6DC`) and warm ivory inner canvas (`#FBFBF6`), spanning roughly **35%–55% of page height**.
+- **Chart grammar**: One clear question per figure, direct end/segment labels, semantic explanations at axis ends (e.g., `0` vs `1`), boxed two-line legends when encoding conceptual categories, and restrained warm-neutral + single-accent ramps.
+
+## Engineering Pitfalls Observed in Local Ablations (`pdf-lab/`)
+
+1. **PDF `/ToUnicode` compatibility (`\ufffe`)**: Binding local `@font-face` variable TTFs via Playwright Chromium (`m139`) caused older PDFium extractors (`pypdfium2 5.6.0`) to emit `1,897` `\ufffe` characters (dropping digits/punctuation), though newer PDFium (`5.15.2`) recovered them. Routing through `scripts/render.py` (system Chrome `Skia/PDF`) with installed system font names stays cleanly readable across PDF viewers and extractors.
+2. **Variable serif `Type3` PDF bloat**: Using `Source Han Serif SC VF` for full body prose causes Chrome `Skia/PDF` to emit ~250–480 `Type3` font subsets (~2.3–3.9 MB for an 8–10 page report), whereas static sans body text keeps PDFs around ~825 KB (`Type3` < 60). Note also that `font-weight: 600` on VF serif can render subtly on Windows; prefer `700` for clear lead-in emphasis.
+3. **CSS `string-set` in Headless Chrome**: Chromium ignores CSS `string-set` in `@page` margin boxes; define the short running title directly in `@page { @bottom-left { content: "..."; } }`.
+4. **Over-constrained stylesheets backfire**: A rigid 671-line stylesheet forced an 8-chart survey to 11 pages and triggered 127 lines of inline CSS overrides. Layered tokens + minimal primitives keep styles clean and adaptable.
+5. **Hyphenated URLs & soft breaks**: Soft-breaking URLs inside `<code>` at line boundaries can emit a stray `\ufffe`; wrapping short URLs in `white-space: nowrap` keeps text extraction spotless.

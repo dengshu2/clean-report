@@ -1,602 +1,344 @@
-/* ==========================================================================
-   clean-report — Minimalist Editorial Report Stylesheet
-   Two modes:
-     1. Full multi-page report  (<body class="mode-full">)
-     2. 1-page key findings     (<body class="mode-summary">)
-   Single brand accent override:
-     :root { --accent: #C85F3C; --accent-dark: #8E3D23; --accent-soft: #D99577; }
-   ========================================================================== */
+/* clean-report v0.4.0 — Layered Design System Tokens + Minimal Editorial Primitives */
+
+/* ========================== L1 / L2: SEMANTIC TOKENS ========================== */
 
 :root {
-  --accent: #C85F3C;
-  --accent-dark: #8E3D23;
-  --accent-soft: #D99577;
-
-  --ink-strong: #121211;
-  --ink: #1F1E1C;
-  --ink-muted: #5C5952;
-  --ink-faint: #8E8A82;
-
+  /* Paper & Ink */
   --paper: #FFFFFF;
-  --cover-bg: #EFECE4;
-  --mat-bg: #EAE6DC;
-  --canvas-bg: #FAF9F6;
-  --rule: #E5E1D8;
-  --rule-strong: #BEB9AE;
+  --cover-bg: #ECEBE4;
+  --mat-bg: #E5E6DC;
+  --canvas-bg: #FBFBF6;
+  --ink: #1C1B19;
+  --ink-strong: #141311;
+  --ink-2: #4E4C47;
+  --ink-muted: #7C7870;
+  --rule: #DDD9CE;
+  --rule-strong: #C8C3B6;
 
-  --font-serif: "Source Han Serif SC VF", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Charter", "Songti SC", "STSong", Georgia, serif;
-  --font-sans: "HarmonyOS Sans", "HarmonyOS Sans SC", "Source Han Sans SC VF", "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SF Mono", "Cascadia Mono", "Menlo", "Consolas", "HarmonyOS Sans", "HarmonyOS Sans SC", "Noto Sans SC", ui-monospace, monospace;
+  /* Single Accent Ramp (override these 3 tokens to re-theme) */
+  --accent: #C85F3C;
+  --accent-dark: #9E3E22;
+  --accent-soft: #E5B7A3;
+
+  /* Installed Cross-Platform Open-Source Font Stack */
+  --font-serif: 'Source Han Serif SC VF', 'Source Han Serif SC', 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'HarmonyOS Sans', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', monospace;
+
+  /* Editorial Measures */
+  --measure-prose: 5.15in;
+  --measure-figure: 6.72in;
+  --measure-wide: 6.80in;
+  --body-size: 10.3pt;
+  --body-leading: 1.78;
 }
 
-code, .mono {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  letter-spacing: -0.01em;
-  overflow-wrap: break-word;
-}
-
-h2 code, h3 code, strong code {
-  font-weight: 500;
-}
-
-.cmd-block {
-  background: var(--canvas-bg);
-  border-left: 2px solid var(--accent);
-  border-radius: 0 4px 4px 0;
-  padding: 12px 16px;
-  margin: 14px 0 20px 0;
-  font-family: var(--font-mono);
-  font-size: 8.2pt;
-  line-height: 1.7;
-  color: var(--ink);
-  white-space: pre-wrap;
-  break-inside: avoid;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html, body {
-  background: var(--paper);
-  color: var(--ink);
-  font-variant-numeric: lining-nums tabular-nums;
-  font-kerning: normal;
-  text-spacing-trim: trim-start;
-  text-autospace: normal;
-  -webkit-font-smoothing: antialiased;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-/* ========================== MODE 1: FULL REPORT ========================== */
+/* ========================== PAGE GEOMETRY ========================== */
 
 @page {
-  size: 8.5in 11in;
-  margin: 0.88in 0.82in 0.85in 0.82in;
+  size: letter;
+  margin: 0.78in 0.85in 0.84in 0.85in;
+  background: var(--paper);
   @bottom-left {
     content: "";
-    font-family: "HarmonyOS Sans", "HarmonyOS Sans SC", "Source Han Sans SC VF", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-    font-size: 8pt;
-    color: #8E8A82;
-    vertical-align: bottom;
-    padding-bottom: 0.28in;
+    font-family: var(--font-sans);
+    font-size: 7.8pt;
+    color: var(--ink-muted);
+    letter-spacing: 0.01em;
   }
   @bottom-right {
     content: counter(page);
-    font-family: "HarmonyOS Sans", "HarmonyOS Sans SC", "Source Han Sans SC VF", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-    font-size: 8pt;
-    color: #8E8A82;
-    vertical-align: bottom;
-    padding-bottom: 0.28in;
+    font-family: var(--font-sans);
+    font-size: 7.8pt;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
   }
 }
 
 @page :first {
   margin: 0;
+  background: var(--cover-bg);
   @bottom-left { content: none; }
   @bottom-right { content: none; }
 }
 
-.doc-running-title {
-  string-set: doc-title content();
-  display: none;
+/* ========================== BASE RESET ========================== */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
-/* Cover Page (Full Mode) */
+body {
+  font-family: var(--font-serif);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========================== L3: FULL REPORT PRIMITIVES ========================== */
+
+/* Minimal Warm-Stone Cover */
 .cover {
   width: 8.5in;
   height: 11in;
   background: var(--cover-bg);
-  padding: 1.05in 1.15in 0.92in 1.15in;
+  padding: 1.05in 0.95in 0.95in 0.95in;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   page-break-after: always;
-}
-
-.cover-mark {
-  width: 44px;
-  height: 44px;
-  margin-bottom: 26px;
+  break-after: page;
 }
 
 .cover-org {
   font-family: var(--font-sans);
-  font-size: 12.5pt;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ink-strong);
-  margin-bottom: 34px;
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+  margin-top: 14px;
 }
 
 .cover-title {
   font-family: var(--font-serif);
-  font-size: 35pt;
-  font-weight: 500;
+  font-size: 32pt;
+  font-weight: 400;
   line-height: 1.24;
+  letter-spacing: -0.015em;
   color: var(--ink-strong);
-  letter-spacing: -0.01em;
-  margin-bottom: 24px;
+  margin: 0 0 26px 0;
 }
 
 .cover-rule {
-  width: 100%;
-  height: 1px;
+  width: 48px;
+  height: 2px;
   background: var(--accent);
-  margin-bottom: 22px;
+  border: 0;
+  margin: 0 0 24px 0;
 }
 
 .cover-subtitle {
   font-family: var(--font-serif);
   font-size: 13pt;
-  font-weight: 400;
-  line-height: 1.68;
-  color: #2E2D2A;
-  max-width: 5.4in;
-  margin-bottom: 70px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 5.2in;
+  margin: 0;
 }
 
-.cover-meta-label {
+.cover-meta {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
   font-family: var(--font-sans);
-  font-size: 9pt;
-  font-weight: 600;
-  color: var(--ink-strong);
-  margin-bottom: 4px;
-}
-
-.cover-meta-value {
-  font-family: var(--font-serif);
-  font-size: 10.5pt;
-  color: #363532;
-}
-
-.cover-bottom {
-  max-width: 5.8in;
-}
-
-.cover-bottom-title {
-  font-family: var(--font-serif);
-  font-size: 10.5pt;
-  font-weight: 600;
-  color: var(--ink-strong);
-  margin-bottom: 8px;
-}
-
-.cover-bottom-text {
-  font-family: var(--font-sans);
-  font-size: 8.2pt;
-  line-height: 1.66;
+  font-size: 8.6pt;
+  line-height: 1.75;
   color: var(--ink-muted);
 }
 
-/* Narrow Centered Prose Column (Text is Text) */
+.cover-meta strong { color: var(--ink-2); font-weight: 600; }
+
+/* Single Reading Column */
+.prose,
 .prose-col {
-  width: 5.35in;
-  margin-left: auto;
-  margin-right: auto;
+  width: var(--measure-prose);
+  margin: 0 auto;
 }
 
+.prose p,
 .prose-col p {
-  font-family: var(--font-serif);
-  font-size: 10.4pt;
-  font-weight: 400;
-  line-height: 1.82;
-  color: var(--ink);
-  margin-bottom: 13px;
+  margin: 0 0 11px 0;
   text-align: justify;
   text-justify: inter-ideograph;
-  line-break: strict;
-  orphans: 2;
-  widows: 2;
 }
 
-.prose-col p strong {
-  font-weight: 650;
+.prose strong,
+.prose-col strong {
+  font-weight: 700;
   color: var(--ink-strong);
 }
 
-.prose-col h2 {
+.prose code,
+.prose-col code,
+table code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: #F4F2EC;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+h2.section-title {
+  width: var(--measure-prose);
+  margin: 26px auto 10px auto;
   font-family: var(--font-serif);
-  font-size: 16pt;
+  font-size: 15.2pt;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
   color: var(--ink-strong);
-  margin-top: 26px;
-  margin-bottom: 14px;
+  page-break-after: avoid;
   break-after: avoid;
 }
 
-.prose-col h2.first-heading {
-  margin-top: 0;
-}
+h2.section-title.first-on-page { margin-top: 4px; }
 
-.prose-col h3 {
-  font-family: var(--font-sans);
-  font-size: 10.2pt;
-  font-weight: 600;
-  color: var(--ink-strong);
-  margin-top: 20px;
-  margin-bottom: 9px;
-  break-after: avoid;
-}
-
-.prose-col ul,
-.prose-col ol {
-  margin: 4px 0 18px 20px;
-  padding: 0;
-}
-
-.section-kicker {
-  font-family: var(--font-sans);
-  font-size: 8pt;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-top: 26px;
-  margin-bottom: 4px;
-  break-after: avoid;
-}
-
-.section-kicker.first-kicker {
-  margin-top: 0;
-}
-
-.section-kicker + h2 {
-  margin-top: 0;
-}
-
-.wide-col {
-  width: 6.84in;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.wide-col h2 {
-  font-family: var(--font-serif);
-  font-size: 16pt;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink-strong);
-  margin-top: 24px;
-  margin-bottom: 10px;
-  break-after: avoid;
-}
-
-.wide-col h2.first-heading,
-.wide-col .section-kicker + h2 {
-  margin-top: 0;
-}
-
-.wide-col p {
-  font-family: var(--font-serif);
-  font-size: 10pt;
-  line-height: 1.76;
+.formula {
+  width: var(--measure-prose);
+  margin: 14px auto;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 9.6pt;
+  text-align: center;
   color: var(--ink);
-  margin-bottom: 14px;
-  text-align: justify;
-  text-justify: inter-ideograph;
-  line-break: strict;
+  letter-spacing: 0.02em;
 }
 
-.prose-col li {
-  font-family: var(--font-serif);
-  font-size: 10.3pt;
-  font-weight: 400;
-  line-height: 1.8;
-  color: var(--ink);
-  margin-bottom: 10px;
-  padding-left: 4px;
-  text-align: justify;
-  text-justify: inter-ideograph;
-  line-break: strict;
-  orphans: 2;
-  widows: 2;
-}
-
-.prose-col li strong {
-  font-weight: 650;
-  color: var(--ink-strong);
-}
-
+.page-break,
 .section-break {
   page-break-before: always;
+  break-before: page;
 }
 
-/* Wide Figure Frame — Double Warm Mat (Charts are Charts) */
+/* Standalone Full-Width Double-Mat Figure */
+.figure-block,
 .figure-wrap {
-  width: 6.84in;
-  margin: 22px auto 26px auto;
+  width: var(--measure-figure);
+  margin: 16px auto 18px auto;
+  page-break-inside: avoid;
   break-inside: avoid;
 }
 
 .figure-mat {
   background: var(--mat-bg);
-  border-radius: 10px;
   padding: 9px;
+  border-radius: 6px;
 }
 
 .figure-canvas {
   background: var(--canvas-bg);
-  border-radius: 6px;
-  padding: 18px 20px 14px 20px;
-}
-
-.figure-inner-title {
-  font-family: var(--font-sans);
-  font-size: 8.8pt;
-  font-weight: 600;
-  color: #3E3C38;
-  margin-bottom: 10px;
+  border-radius: 3px;
+  padding: 8px 6px 4px 6px;
 }
 
 .figure-canvas svg {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
   font-family: var(--font-sans);
 }
 
 .figure-caption {
+  margin: 9px 2px 0 2px;
   font-family: var(--font-sans);
   font-size: 8.1pt;
-  line-height: 1.58;
-  color: #46433E;
-  margin-top: 10px;
-  text-align: left;
+  line-height: 1.56;
+  color: var(--ink-muted);
 }
 
-.figure-caption strong {
-  font-weight: 600;
-  color: var(--ink-strong);
+.figure-caption strong { color: var(--ink-strong); font-weight: 600; }
+
+/* Minimal Hairline Tables & Wide Appendix */
+.wide-col {
+  width: var(--measure-wide);
+  margin: 0 auto;
 }
 
-/* Minimalist Hairline Table (Zero Zebra Stripes, Zero Colored Headers) */
-.table-wrap {
-  width: 6.84in;
-  margin: 18px auto 24px auto;
-}
-
-.table-title {
-  font-family: var(--font-sans);
-  font-size: 8.8pt;
-  font-weight: 600;
-  color: var(--ink-strong);
-  margin-bottom: 10px;
-  break-after: avoid;
-}
-
+table.hairline,
 table.editorial {
-  width: 100%;
+  width: var(--measure-prose);
+  margin: 18px auto;
   border-collapse: collapse;
   font-family: var(--font-sans);
-  font-size: 8.3pt;
-  line-height: 1.56;
-  color: #2A2926;
-}
-
-table.editorial thead {
-  display: table-header-group;
-}
-
-table.editorial tbody tr {
+  font-size: 8.4pt;
+  line-height: 1.52;
+  color: var(--ink-2);
   break-inside: avoid;
 }
 
-table.editorial thead th {
+.wide-col table.editorial,
+.wide-col table.hairline { width: 100%; }
+
+table.hairline thead,
+table.editorial thead { display: table-header-group; }
+
+table.hairline tr,
+table.editorial tr { break-inside: avoid; }
+
+table.hairline th,
+table.editorial th {
   text-align: left;
   font-weight: 600;
   color: var(--ink-strong);
-  padding: 7px 16px 8px 0;
   border-top: 1.2px solid var(--ink-strong);
-  border-bottom: 0.8px solid var(--rule-strong);
+  border-bottom: 0.9px solid var(--rule-strong);
+  padding: 7px 10px 7px 0;
   vertical-align: bottom;
 }
 
-table.editorial thead th:last-child {
-  padding-right: 0;
-}
-
-table.editorial tbody td {
-  padding: 10px 16px 10px 0;
-  border-bottom: 0.6px solid var(--rule);
+table.hairline td,
+table.editorial td {
   vertical-align: top;
+  border-bottom: 0.6px solid var(--rule);
+  padding: 8px 10px 8px 0;
 }
 
-table.editorial tbody td:last-child {
-  padding-right: 0;
-}
+table.hairline th:last-child,
+table.editorial th:last-child,
+table.hairline td:last-child,
+table.editorial td:last-child { padding-right: 0; }
 
-table.editorial td.num,
-table.editorial th.num {
-  text-align: right;
-  white-space: nowrap;
-}
+table.hairline tbody tr.group-end td,
+table.editorial tbody tr.group-end td { border-bottom: 0.9px solid #CFCAC0; }
 
-table.editorial td.nowrap {
-  white-space: nowrap;
-}
+table.hairline tbody tr:last-child td,
+table.editorial tbody tr:last-child td { border-bottom: 1px solid var(--rule-strong); }
 
-table.editorial tbody tr.group-end td {
-  border-bottom: 0.9px solid #CFCAC0;
-}
+table.compact { font-size: 7.8pt; line-height: 1.42; }
+table.compact th,
+table.compact td { padding: 5px 8px 5px 0; }
 
-table.editorial tbody tr:last-child td {
-  border-bottom: 1px solid var(--rule-strong);
-}
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.nowrap { white-space: nowrap; }
 
-table.editorial td.col-name {
-  font-weight: 600;
-  color: var(--ink-strong);
-  white-space: nowrap;
-}
-
-/* Methodology & Limitations Endnote */
 .end-note {
-  width: 5.35in;
+  width: var(--measure-prose);
   margin: 26px auto 0 auto;
   padding-top: 14px;
-  border-top: 0.75px solid #DED9CE;
-}
-
-.end-note.wide {
-  width: 6.84in;
-}
-
-.end-note h3 {
-  font-family: var(--font-sans);
-  font-size: 9pt;
-  font-weight: 600;
-  color: var(--ink-strong);
-  margin-bottom: 8px;
-}
-
-.end-note p {
+  border-top: 1px solid var(--rule);
   font-family: var(--font-sans);
   font-size: 8.2pt;
-  line-height: 1.66;
+  line-height: 1.65;
   color: var(--ink-muted);
-  margin-bottom: 8px;
-  text-align: left;
 }
 
-/* ========================== MODE 2: 1-PAGE SUMMARY ========================== */
+.end-note.wide { width: var(--measure-wide); }
+.end-note h3 { font-size: 9pt; font-weight: 600; color: var(--ink-strong); margin: 0 0 8px 0; }
+.end-note p { margin: 0 0 8px 0; }
 
-body.mode-summary {
-  width: 8.5in;
-  min-height: 11in;
-}
+/* ========================== L3: 1-PAGE SUMMARY PRIMITIVES ========================== */
 
-.summary-page {
-  width: 8.5in;
-  min-height: 11in;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: var(--paper);
-}
-
-.summary-header {
-  background: var(--cover-bg);
-  padding: 0.40in 0.56in 0.32in 0.56in;
-}
-
-.summary-org {
-  font-family: var(--font-sans);
-  font-size: 11.5pt;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ink-strong);
-  margin-bottom: 12px;
-}
-
-.summary-title {
-  font-family: var(--font-serif);
-  font-size: 26pt;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--ink-strong);
-  margin-bottom: 8px;
-}
-
-.summary-subtitle {
-  font-family: var(--font-sans);
-  font-size: 11pt;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.summary-main {
-  flex: 1;
-  padding: 0.26in 0.56in 0.14in 0.56in;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.summary-row {
-  display: grid;
-  grid-template-columns: 2.38in 1fr;
-  gap: 0.28in;
-  align-items: start;
-}
-
-.summary-prose {
-  font-family: var(--font-serif);
-  font-size: 9.1pt;
-  line-height: 1.64;
-  color: var(--ink);
-  text-align: left;
-  padding-top: 2px;
-}
-
-.summary-prose strong {
-  font-weight: 650;
-  color: var(--ink-strong);
-}
-
-.summary-card {
-  background: var(--canvas-bg);
-  border: 0.75px solid #E8E4DB;
-  border-radius: 7px;
-  padding: 10px 14px 8px 14px;
-}
-
-.summary-card-title {
-  font-family: var(--font-sans);
-  font-size: 8.5pt;
-  font-weight: 600;
-  color: var(--ink-strong);
-  margin-bottom: 5px;
-}
-
-.summary-card svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  font-family: var(--font-sans);
-}
-
-.summary-card-note {
-  font-family: var(--font-sans);
-  font-size: 6.7pt;
-  line-height: 1.4;
-  color: #7D7970;
-  margin-top: 5px;
-}
-
-.summary-footer {
-  padding: 0.10in 0.56in 0.26in 0.56in;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-sans);
-  font-size: 8pt;
-  color: var(--ink-faint);
-}
+body.mode-summary { width: 8.5in; min-height: 11in; }
+.summary-page { width: 8.5in; min-height: 11in; display: flex; flex-direction: column; justify-content: space-between; background: var(--paper); }
+.summary-header { background: var(--cover-bg); padding: 0.40in 0.56in 0.32in 0.56in; }
+.summary-org { font-family: var(--font-sans); font-size: 10.5pt; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-2); margin-bottom: 10px; }
+.summary-title { font-family: var(--font-serif); font-size: 26pt; font-weight: 400; line-height: 1.2; color: var(--ink-strong); margin: 0 0 8px 0; }
+.summary-subtitle { font-family: var(--font-sans); font-size: 10.5pt; font-weight: 500; color: var(--accent); margin: 0; }
+.summary-main { flex: 1; padding: 0.26in 0.56in 0.14in 0.56in; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.summary-row { display: grid; grid-template-columns: 2.38in 1fr; gap: 0.28in; align-items: start; }
+.summary-prose { font-family: var(--font-serif); font-size: 9.1pt; line-height: 1.64; color: var(--ink); padding-top: 2px; }
+.summary-prose strong { font-weight: 700; color: var(--ink-strong); }
+.summary-card { background: var(--canvas-bg); border: 0.75px solid #E8E4DB; border-radius: 7px; padding: 10px 14px 8px 14px; }
+.summary-card-title { font-family: var(--font-sans); font-size: 8.5pt; font-weight: 600; color: var(--ink-strong); margin-bottom: 5px; }
+.summary-card svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.summary-card-note { font-family: var(--font-sans); font-size: 6.7pt; line-height: 1.4; color: var(--ink-muted); margin-top: 5px; }
+.summary-footer { padding: 0.10in 0.56in 0.26in 0.56in; display: flex; justify-content: space-between; font-family: var(--font-sans); font-size: 8pt; color: var(--ink-muted); }

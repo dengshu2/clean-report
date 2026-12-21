@@ -74,7 +74,7 @@ def find_browser() -> str:
     )
 
 
-def export_previews(pdf_path: Path, preview_dir: Path, scale: float = 1.5) -> int:
+def export_previews(pdf_path: Path, preview_dir: Path, scale: float = 1.5) -> tuple[int, list[int], int]:
     preview_dir.mkdir(parents=True, exist_ok=True)
     # Remove stale page previews from prior renders
     for stale in preview_dir.glob("page_*.png"):
@@ -82,12 +82,17 @@ def export_previews(pdf_path: Path, preview_dir: Path, scale: float = 1.5) -> in
 
     uv = shutil.which("uv")
     code = (
-        "import os, sys, pypdfium2 as pdfium; "
-        "pdf_path, out_dir, scale = sys.argv[1], sys.argv[2], float(sys.argv[3]); "
-        "pdf = pdfium.PdfDocument(pdf_path); "
-        "n = len(pdf); "
-        "[pdf[i].render(scale=scale).to_pil().save(os.path.join(out_dir, f'page_{i+1}.png')) for i in range(n)]; "
-        "print(n)"
+        "import json, os, sys, pypdfium2 as pdfium\n"
+        "pdf_path, out_dir, scale = sys.argv[1], sys.argv[2], float(sys.argv[3])\n"
+        "pdf = pdfium.PdfDocument(pdf_path)\n"
+        "counts = []\n"
+        "bad = 0\n"
+        "for i in range(len(pdf)):\n"
+        "    pdf[i].render(scale=scale).to_pil().save(os.path.join(out_dir, f'page_{i+1}.png'))\n"
+        "    t = pdf[i].get_textpage().get_text_range()\n"
+        "    bad += t.count(chr(0xfffe))\n"
+        "    counts.append(len(''.join(t.split())))\n"
+        "print(json.dumps({'counts': counts, 'bad': bad}))\n"
     )
     if uv:
         cmd = [
@@ -114,7 +119,10 @@ def export_previews(pdf_path: Path, preview_dir: Path, scale: float = 1.5) -> in
             "Error: preview export failed (install `uv` or `pypdfium2` + `pillow` to enable --preview).\n"
             f"{proc.stderr.strip()}"
         )
-    return int(proc.stdout.strip().splitlines()[-1])
+    import json
+    payload = json.loads(proc.stdout.strip().splitlines()[-1])
+    counts = payload["counts"]
+    return len(counts), counts, payload["bad"]
 
 
 def main():
@@ -161,8 +169,18 @@ def main():
 
     if args.preview:
         pdir = Path(args.preview_dir).resolve() if args.preview_dir else pdf_path.parent / "preview"
-        pages = export_previews(pdf_path, pdir)
+        pages, char_counts, corrupted_count = export_previews(pdf_path, pdir)
+        summary = ", ".join(f"P{i+1}:{c}" for i, c in enumerate(char_counts))
         print(f"Previews: {pages} page(s) -> {pdir}")
+        print(f"Chars/page: {summary}")
+        sparse = [f"P{i+1}({c})" for i, c in enumerate(char_counts) if i > 0 and c < 100]
+        if sparse:
+            print(f"WARN: sparse body page(s) detected: {', '.join(sparse)}")
+        if corrupted_count > 0:
+            print(
+                f"WARN: PDF text layer contains {corrupted_count} corrupted glyph(s) (\\ufffe); "
+                "prefer installed system fonts over @font-face VF TTFs."
+            )
 
 
 if __name__ == "__main__":
