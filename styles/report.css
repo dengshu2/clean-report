@@ -64,6 +64,9 @@ html, body {
   background: var(--paper);
   color: var(--ink);
   font-variant-numeric: lining-nums tabular-nums;
+  font-kerning: normal;
+  text-spacing-trim: trim-start;
+  text-autospace: normal;
   -webkit-font-smoothing: antialiased;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -436,6 +439,10 @@ table.editorial th.num {
 
 table.editorial td.nowrap {
   white-space: nowrap;
+}
+
+table.editorial tbody tr.group-end td {
+  border-bottom: 0.9px solid #CFCAC0;
 }
 
 table.editorial tbody tr:last-child td {

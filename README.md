@@ -1,6 +1,6 @@
 # clean-report
 
-> **v0.2.3** · Minimalist, big-tech editorial PDF research reports & 1-page executive summaries as an AI Agent Skill.
+> **v0.2.4** · Minimalist, big-tech editorial PDF research reports & 1-page executive summaries as an AI Agent Skill.
 
 受前沿 AI 研究院（如 Anthropic）官方研报与四大信息设计经典原则（Tufte 数据墨水比、Minto 结论先行、Bringhurst/Butterick 版式呼吸感、Zinsser 清晰无黑话写作）启发：**文字是文字，图表是图表**——不做花哨的深色封面与 KPI 卡片堆砌，也不靠僵硬模板限制大模型发挥，只提供克制的视觉底座与核心方向。
 
@@ -21,7 +21,7 @@ clean-report/
 ├── styles/report.css  # 唯一核心样式表（双形态 + 字体与分页基线）
 ├── scripts/render.py  # 跨平台 Chrome/Edge PDF 渲染 + 预览图导出
 ├── README.md
-└── VERSION            # 0.2.3
+└── VERSION            # 0.2.4
 ```
 
 ## 安装与跨机同步
