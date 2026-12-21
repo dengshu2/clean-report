@@ -10,8 +10,8 @@ Produce calm, high-trust editorial PDF reports modeled on modern research lab pu
 ## Guiding First Principles
 
 1. **Maximize Data-Ink & Media Hierarchy (Tufte)**: Every mark on the page must carry meaning. Strip chartjunk—no dark hero banners, KPI dashboard cards, colored callout boxes, drop shadows, zebra stripes, or top running headers. Prefer direct labels next to data over detached legends. Default to a **Chart → Prose → Table** hierarchy: prefer a vector chart for comparisons, trends, or distributions; use prose or bold-lead lists for plans, issues, or timelines; reserve tables primarily for multi-dimensional exact comparisons or appendix lookup references.
-2. **Conclusion First (Minto)**: Lead sections and key argumentative paragraphs with a **bold assertion sentence** (`<strong>...</strong>`), followed by crisp evidence, so a busy reader scanning bold leads grasps the full argument in 30 seconds.
-3. **Active Whitespace, Single-Column Flow & Continuity (Bringhurst / Butterick)**: Text is text—keep prose and cover metadata in a calm **single-column vertical flow** (`5.35in`, ~30–38 CJK chars/line); never force multi-column metadata grids or 4-column KPI strips that squeeze text into awkward line wraps. Charts are charts—frame them in the wide double warm mat (`6.84in`, `.figure-mat > .figure-canvas`). Never place a bare table or chart directly under a heading—always lead with a brief framing paragraph. Tables hold scannable phrases and numbers (1–2 lines per cell), never dense prose paragraphs.
+2. **Conclusion First, Editorial Flow (Minto)**: Lead sections with a clear, assertion-first framing so readers grasp the argument immediately. Use bold lead-in sentences (`<strong>...</strong>`) heavily in 1-page summaries (`mode-summary`) and sparingly in multi-page full reports (mainly for section openers or pivotal claims)—keep the surrounding body paragraphs in calm, even-weight prose so long-form reading never fractures into disconnected bullet-card chunks.
+3. **Active Whitespace, Continuous Prose & Single-Column Flow (Bringhurst / Butterick)**: Text is text—keep prose and cover metadata in a calm **single-column vertical flow** (`5.35in`, ~30–38 CJK chars/line), favoring continuous, well-paced prose paragraphs (5–8 lines) over fragmented bullet lists so the page reads like a published monograph rather than a slide outline; never force multi-column metadata grids or 4-column KPI strips. Charts are charts—frame them in the wide double warm mat (`6.84in`, `.figure-mat > .figure-canvas`). Never place a bare table or chart directly under a heading—always lead with a brief framing paragraph. Tables hold scannable phrases and numbers (1–2 lines per cell), never dense prose paragraphs.
 4. **Clear, Jargon-Free Prose (Zinsser)**: Clarity is half of visual elegance. Before typesetting, distill clunky jargon, literal translations, and internal slang into plain, accurate language (keep exact data definitions and original terms in parentheses only when needed). Respect verbatim wording only if the user explicitly asks not to edit the text.
 
 ## Visual Baseline (Restrained Defaults)
@@ -30,8 +30,9 @@ Produce calm, high-trust editorial PDF reports modeled on modern research lab pu
 - Use `.section-break` sparingly (typically only before appendices or major thematic shifts) so pages flow naturally without half-empty trailing pages.
 
 ### 2. Design Unified Vector Charts (Free-Form Inline SVG)
-- Choose whatever chart form best reveals the data—write clean, purpose-built inline `<svg>` directly inside `.figure-canvas` (full mode) or `.summary-card` (summary mode). For complex datasets, use a short throwaway Python script to compute exact SVG coordinates rather than hand-estimating.
-- Keep all charts in a report visually unified: same warm-neutral palette (`#EAE6DD` gridlines, `#ABA69C` L-axes, `#7A766E` ticks, single `--accent` + muted grays), crisp sans-serif labels, and direct annotations. `.figure-canvas svg` and `.summary-card svg` inherit `--font-sans` automatically—do **not** hardcode OS-specific font families (`PingFang SC`, `Microsoft YaHei`) inside inline SVG.
+- **Let the data's core tension choose the form**: Before writing SVG, identify the single relationship worth revealing (flow, gap, distribution, composition, trade-off, or system structure) and pick the visual encoding that makes it unmistakable at a glance—avoid falling back to plain bar charts out of habit when a sharper form tells the story faster.
+- **Use Python freely for geometry**: Whenever curves, multi-dimensional layouts, proportional areas, or collision-free direct labels benefit from exact math, generate the SVG via a short Python script rather than hand-estimating coordinates.
+- **Unify through visual grammar, not chart type**: Keep every figure cohesive via shared quiet surfaces and ink hierarchy—hairlines (`#EAE6DD`), subtle baselines (`#ABA69C`), muted annotations (`#7A766E`), a single `--accent` hue, and legible direct labels (keep small Latin/mono annotations at readable print sizes, ≥ 6.5pt). `.figure-canvas svg` and `.summary-card svg` inherit `--font-sans` automatically—do **not** hardcode OS-specific font families (`PingFang SC`, `Microsoft YaHei`) inside inline SVG.
 
 ### 3. Assemble Self-Contained HTML with `styles/report.css`
 - Inline `<skill_dir>/styles/report.css` so the HTML renders identically anywhere.
@@ -51,8 +52,8 @@ python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
 ```
 
 - **Mandatory visual check**: Inspect every rendered page PNG before delivering. Check for:
-  1. Chart label overlap, clipping, or visual clutter
-  2. Single-character widows on the last line of paragraphs or table cells
+  1. Chart label overlap, clipping, tiny illegible Latin/mono text, or visual clutter
+  2. Single-character widows on the last line of paragraphs/table cells, or awkward mid-word line breaks in CJK headings and hyphenated proper nouns
   3. Cramped table columns, awkward trailing pages, or `mode-summary` overflowing past 1 page
 - Fix any defect, re-render, and confirm clean.
 

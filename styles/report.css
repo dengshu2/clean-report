@@ -25,8 +25,8 @@
   --rule-strong: #BEB9AE;
 
   --font-serif: "Source Han Serif SC VF", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Charter", "Songti SC", "STSong", Georgia, serif;
-  --font-sans: "HarmonyOS Sans SC", "HarmonyOS Sans", "Source Han Sans SC VF", "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SF Mono", "Cascadia Mono", "Menlo", "Consolas", "HarmonyOS Sans SC", "HarmonyOS Sans", "Noto Sans SC", ui-monospace, monospace;
+  --font-sans: "HarmonyOS Sans", "HarmonyOS Sans SC", "Source Han Sans SC VF", "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SF Mono", "Cascadia Mono", "Menlo", "Consolas", "HarmonyOS Sans", "HarmonyOS Sans SC", "Noto Sans SC", ui-monospace, monospace;
 }
 
 code, .mono {
@@ -75,7 +75,7 @@ html, body {
   margin: 0.88in 0.82in 0.85in 0.82in;
   @bottom-left {
     content: "";
-    font-family: "HarmonyOS Sans SC", "HarmonyOS Sans", "Source Han Sans SC VF", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-family: "HarmonyOS Sans", "HarmonyOS Sans SC", "Source Han Sans SC VF", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
     font-size: 8pt;
     color: #8E8A82;
     vertical-align: bottom;
@@ -83,7 +83,7 @@ html, body {
   }
   @bottom-right {
     content: counter(page);
-    font-family: "HarmonyOS Sans SC", "HarmonyOS Sans", "Source Han Sans SC VF", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-family: "HarmonyOS Sans", "HarmonyOS Sans SC", "Source Han Sans SC VF", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
     font-size: 8pt;
     color: #8E8A82;
     vertical-align: bottom;
@@ -200,10 +200,12 @@ html, body {
   font-family: var(--font-serif);
   font-size: 10.4pt;
   font-weight: 400;
-  line-height: 1.84;
+  line-height: 1.82;
   color: var(--ink);
-  margin-bottom: 15px;
-  text-align: left;
+  margin-bottom: 13px;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  line-break: strict;
   orphans: 2;
   widows: 2;
 }
@@ -300,9 +302,11 @@ html, body {
   font-weight: 400;
   line-height: 1.8;
   color: var(--ink);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   padding-left: 4px;
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  line-break: strict;
   orphans: 2;
   widows: 2;
 }
