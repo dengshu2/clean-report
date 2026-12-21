@@ -1,4 +1,4 @@
-/* clean-report v0.4.0 — Layered Design System Tokens + Minimal Editorial Primitives */
+/* clean-report v0.4.1 — Layered Design System Tokens + Minimal Editorial Primitives */
 
 /* ========================== L1 / L2: SEMANTIC TOKENS ========================== */
 
@@ -22,8 +22,8 @@
 
   /* Installed Cross-Platform Open-Source Font Stack */
   --font-serif: 'Source Han Serif SC VF', 'Source Han Serif SC', 'Noto Serif SC', Georgia, serif;
-  --font-sans: 'HarmonyOS Sans', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', monospace;
+  --font-sans: 'HarmonyOS Sans', 'HarmonyOS Sans SC', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', 'Cascadia Mono', 'Menlo', 'Consolas', 'HarmonyOS Sans', 'HarmonyOS Sans SC', 'Noto Sans SC', ui-monospace, monospace;
 
   /* Editorial Measures */
   --measure-prose: 5.15in;
@@ -71,6 +71,9 @@ html, body {
   padding: 0;
   background: var(--paper);
   color: var(--ink);
+  font-kerning: normal;
+  text-spacing-trim: trim-start;
+  text-autospace: normal;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -96,6 +99,11 @@ body {
   justify-content: space-between;
   page-break-after: always;
   break-after: page;
+}
+
+.cover-mark {
+  width: 40px;
+  height: 40px;
 }
 
 .cover-org {
@@ -157,6 +165,9 @@ body {
   margin: 0 0 11px 0;
   text-align: justify;
   text-justify: inter-ideograph;
+  line-break: strict;
+  orphans: 2;
+  widows: 2;
 }
 
 .prose strong,
@@ -165,14 +176,47 @@ body {
   color: var(--ink-strong);
 }
 
-.prose code,
-.prose-col code,
-table code {
+.prose h3,
+.prose-col h3 {
+  font-family: var(--font-sans);
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin: 18px 0 8px 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.prose ul,
+.prose ol,
+.prose-col ul,
+.prose-col ol {
+  margin: 6px 0 14px 18px;
+  padding: 0;
+}
+
+.prose li,
+.prose-col li {
+  margin-bottom: 7px;
+  line-height: 1.72;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  line-break: strict;
+  orphans: 2;
+  widows: 2;
+}
+
+code, .mono {
   font-family: var(--font-mono);
   font-size: 0.85em;
   background: #F4F2EC;
   padding: 0 3px;
   border-radius: 2px;
+  overflow-wrap: break-word;
+}
+
+h2 code, h3 code, strong code {
+  font-weight: 500;
 }
 
 h2.section-title {
@@ -234,6 +278,7 @@ h2.section-title.first-on-page { margin-top: 4px; }
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
   font-family: var(--font-sans);
 }
 
@@ -253,6 +298,26 @@ h2.section-title.first-on-page { margin-top: 4px; }
   margin: 0 auto;
 }
 
+.table-title {
+  font-family: var(--font-sans);
+  font-size: 8.7pt;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin: 16px 0 6px 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.table-title + table.editorial,
+.table-title + table.hairline { margin-top: 0; }
+.table-note {
+  font-family: var(--font-sans);
+  font-size: 7.7pt;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin: -10px 0 14px 0;
+}
+td.col-name { font-weight: 600; color: var(--ink-strong); white-space: nowrap; }
+
 table.hairline,
 table.editorial {
   width: var(--measure-prose);
@@ -262,7 +327,6 @@ table.editorial {
   font-size: 8.4pt;
   line-height: 1.52;
   color: var(--ink-2);
-  break-inside: avoid;
 }
 
 .wide-col table.editorial,
@@ -339,6 +403,6 @@ body.mode-summary { width: 8.5in; min-height: 11in; }
 .summary-prose strong { font-weight: 700; color: var(--ink-strong); }
 .summary-card { background: var(--canvas-bg); border: 0.75px solid #E8E4DB; border-radius: 7px; padding: 10px 14px 8px 14px; }
 .summary-card-title { font-family: var(--font-sans); font-size: 8.5pt; font-weight: 600; color: var(--ink-strong); margin-bottom: 5px; }
-.summary-card svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.summary-card svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
 .summary-card-note { font-family: var(--font-sans); font-size: 6.7pt; line-height: 1.4; color: var(--ink-muted); margin-top: 5px; }
 .summary-footer { padding: 0.10in 0.56in 0.26in 0.56in; display: flex; justify-content: space-between; font-family: var(--font-sans); font-size: 8pt; color: var(--ink-muted); }

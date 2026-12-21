@@ -5,13 +5,13 @@ description: 'Create clean, restrained, big-tech editorial PDF reports, technica
 
 # clean-report
 
-Produce calm, high-trust editorial PDFs modeled on modern research lab publications—pairing layered design tokens, generous whitespace, single-topic vector visuals, and a verified Chromium rendering loop.
+Produce calm, high-trust editorial PDFs modeled on modern research lab publications, pairing layered design tokens, generous whitespace, single-topic vector visuals, and a verified Chromium rendering loop.
 
 ## Core Principles
 
 1. **Editorial Breathing Room First**: Let natural page count follow the material. Give figures generous vertical air, keep prose in a calm single reading column (`~5.15in`), and welcome natural pacing between airy chart pages and quieter text pages.
 2. **One Figure, One Thesis, Full-Width Canvas**: Place each vector visual in its own full-width double mat (`6.72in`) with comfortable vertical proportion (~35%–50% of page height) so bars, curves, and direct labels read effortlessly at a glance. Keep the main flow narrative-first, and gather detailed raw reference tables into a compact closing appendix when readers need exact lookups.
-3. **Quiet, High-Trust Craft**: Ground 95%+ of each page in near-black ink and warm neutrals with one muted accent chosen for the subject (`--accent`; default terracotta `#C85F3C`). Let typography, weight, and spacing carry hierarchy cleanly—reserving numbering for genuinely sequential steps and `<code>` for machine literals.
+3. **Quiet, High-Trust Craft**: Ground 95%+ of each page in near-black ink and warm neutrals with one muted accent chosen for the subject (`--accent`; default terracotta `#C85F3C`). Let typography, weight, and spacing carry hierarchy cleanly, reserving numbering for genuinely sequential steps and `<code>` for machine literals. Write prose in natural idiomatic cadence (for Chinese, favor crisp short sentences with periods, commas, colons, and parentheses rather than nested dash clauses).
 4. **Honest, Script-Computed Visuals**: Compute SVG coordinates deterministically from source data in Python, plot disclosed values directly, mark estimates or visual readings transparently (e.g., `*` or hollow markers), and choose baselines that represent the true scale of change.
 5. **Token-First Styling & Visual Verification**: Inline `styles/report.css` and adapt semantic CSS variables (`--accent`, `--measure-*`, spacing) cleanly for the subject. Use natural flow pagination with `break-inside: avoid`, render through `scripts/render.py --preview` with installed system fonts, and visually inspect the rendered PNGs before delivery.
 
@@ -23,6 +23,7 @@ Produce calm, high-trust editorial PDFs modeled on modern research lab publicati
 ## Workflow
 
 ### 1. Frame Thesis & Visual Plan
+- When refactoring raw notes or an existing draft, extract verified facts and numbers first and design the visual hierarchy fresh: use a vector chart when visual encoding reveals structure at a glance, and use hairline tables for exact multi-column lookups.
 - Clarify the single thesis and reader goal, keeping core insights in the main narrative and secondary reference inventories in a compact appendix.
 - Outline each section's takeaway and assign each figure one clear question with an encoding that fits its data shape (e.g., log bar, slope/anchor plot, 100% stacked column, grouped horizontal bar with semantic axis ends, boxed-legend grouped bar, or system diagram).
 
@@ -36,7 +37,7 @@ Produce calm, high-trust editorial PDFs modeled on modern research lab publicati
   ```css
   @page { @bottom-left { content: "报告简称"; } }
   ```
-- Tune the theme through `:root` tokens (`--accent`, `--accent-dark`, `--accent-soft`, `--measure-prose`, `--measure-figure`), using `.prose` (or `.prose-col`), `.figure-block`, `.formula`, `table.hairline` / `table.editorial` (add `.compact` for dense appendices), and `.end-note`.
+- Tune the theme through `:root` tokens (`--accent`, `--accent-dark`, `--accent-soft`, `--measure-prose`, `--measure-figure`), using `.prose` (or `.prose-col`, including `h3`, `ul`, `ol`), `.figure-block`, `.formula`, `.table-title`, `table.hairline` / `table.editorial` (add `.compact` for dense appendices, `td.col-name` for sticky labels, `tr.group-end` for logical row groups), `.table-note`, and `.end-note`.
 - Keep short URLs wrapped in `white-space: nowrap` to preserve clean copy-paste extraction, and close with an honest methodology and scope note.
 
 ### 4. Render, Check Diagnostics & Visually Inspect
@@ -48,4 +49,4 @@ python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
 - Visually inspect rendered `preview/page_*.png` files for breathing room, chart proportions, label clarity, and clean pagination breaks; make targeted adjustments and re-verify updated pages.
 
 ## Typography Note
-`styles/report.css` binds installed cross-platform open-source system fonts—**`Source Han Serif SC VF`** (prose), **`HarmonyOS Sans` + `HarmonyOS Sans SC`** (charts/tables/footer), and **`IBM Plex Mono`** (inline code/formulas)—with clean system fallbacks. For macOS/Windows installation instructions, see `README.md`.
+`styles/report.css` binds installed cross-platform open-source system fonts: **`Source Han Serif SC VF`** (prose), **`HarmonyOS Sans` + `HarmonyOS Sans SC`** (charts/tables/footer), and **`IBM Plex Mono`** (inline code/formulas), with clean system fallbacks. For macOS/Windows installation instructions, see `README.md`.

@@ -1,6 +1,6 @@
 # clean-report
 
-> **v0.4.0** · Minimalist, big-tech editorial PDF reports, technical guides & 1-page executive summaries as an AI Agent Skill.
+> **v0.4.1** · Minimalist, big-tech editorial PDF reports, technical guides & 1-page executive summaries as an AI Agent Skill.
 
 受前沿 AI 研究院（如 Anthropic）官方研报与信息设计第一性原理启发：**三层解耦（设计参考 / 极简 Token 基元 / 确定性渲染底座）**——把审美呼吸感与排版自由交还给越来越强的模型，用正向原则与轻量物理底座稳住下限、释放上限。
 
@@ -20,7 +20,7 @@ clean-report/
 ├── scripts/render.py  # 运行时：Chrome/Edge PDF 渲染 + 预览与完整性烟测
 ├── DESIGN.md          # 开发期：原版标杆链接、留白基准与工程避坑档案
 ├── README.md
-└── VERSION            # 0.4.0
+└── VERSION            # 0.4.1
 ```
 
 ## 安装与跨机同步
