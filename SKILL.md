@@ -10,7 +10,7 @@ Produce calm, high-trust editorial PDFs modeled on modern research lab publicati
 ## Core Principles
 
 1. **Editorial Breathing Room First**: Let natural page count follow the material. Give figures generous vertical air, keep prose in a calm single reading column (`~5.15in`), and welcome natural pacing between airy chart pages and quieter text pages.
-2. **One Figure, One Thesis, Full-Width Canvas**: Place each vector visual in its own full-width double mat (`6.72in`) with comfortable vertical proportion (~35%–50% of page height) so bars, curves, and direct labels read effortlessly at a glance. Keep the main flow narrative-first, and gather detailed raw reference tables into a compact closing appendix when readers need exact lookups.
+2. **One Figure, One Thesis, Full-Width Canvas**: Place each vector visual in its own full-width double mat (`6.72in`) with comfortable vertical proportion (~35%–50% of page height) so bars, curves, and direct labels read effortlessly at a glance. Give distinct topics or encodings their own standalone canvas instead of squeezing them into small side-by-side panels—let the report take an extra page when needed so key figures never shrink or crowd. Keep the main flow narrative-first, and gather detailed raw reference tables into a compact closing appendix when readers need exact lookups.
 3. **Quiet, High-Trust Craft**: Ground 95%+ of each page in near-black ink and warm neutrals with one muted accent chosen for the subject (`--accent`; default terracotta `#C85F3C`). Let typography, weight, and spacing carry hierarchy cleanly, reserving numbering for genuinely sequential steps and `<code>` for machine literals. Write prose in natural idiomatic cadence (for Chinese, favor crisp short sentences with periods, commas, colons, and parentheses rather than nested dash clauses).
 4. **Honest, Script-Computed Visuals**: Compute SVG coordinates deterministically from source data in Python, plot disclosed values directly, mark estimates or visual readings transparently (e.g., `*` or hollow markers), and choose baselines that represent the true scale of change.
 5. **Token-First Styling & Visual Verification**: Inline `styles/report.css` and adapt semantic CSS variables (`--accent`, `--measure-*`, spacing) cleanly for the subject. Use natural flow pagination with `break-inside: avoid`, render through `scripts/render.py --preview` with installed system fonts, and visually inspect the rendered PNGs before delivery.
@@ -28,7 +28,7 @@ Produce calm, high-trust editorial PDFs modeled on modern research lab publicati
 - Outline each section's takeaway and assign each figure one clear question with an encoding that fits its data shape (e.g., log bar, slope/anchor plot, 100% stacked column, grouped horizontal bar with semantic axis ends, boxed-legend grouped bar, or system diagram).
 
 ### 2. Generate Honest Full-Width Vector Visuals
-- Write a short Python script to emit crisp inline `<svg viewBox="0 0 640 H">` visuals inside `.figure-block > .figure-mat > .figure-canvas`.
+- Write a short Python script to emit crisp inline `<svg viewBox="0 0 640 H">` visuals inside `.figure-block > .figure-mat > .figure-canvas`, sized generously enough that labels and data points read effortlessly without shrinking into cramped sub-panels.
 - Keep visual grammar cohesive across figures: `#E6E2D8` hairlines, `#7C7870` muted annotations, inherited `var(--font-sans)`, generous label separation, and solid `#FBFBF6` backing pills wherever text crosses a reference line.
 
 ### 3. Assemble Token-Styled HTML (`styles/report.css`)
@@ -46,7 +46,7 @@ Produce calm, high-trust editorial PDFs modeled on modern research lab publicati
 python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
 ```
 - Review script output first: page count, per-page character distribution, sparse body page alerts (`< 100` chars), and PDF text-layer integrity (`\ufffe` glyph check).
-- Visually inspect rendered `preview/page_*.png` files for breathing room, chart proportions, label clarity, and clean pagination breaks; make targeted adjustments and re-verify updated pages.
+- Visually inspect rendered `preview/page_*.png` files for breathing room, chart proportions, label clarity, and clean pagination breaks—confirming key figures feel generous (splitting cramped multi-panel charts into standalone figures and letting page count adjust naturally), then re-verify updated pages.
 
 ## Typography Note
 `styles/report.css` binds installed cross-platform open-source system fonts: **`Source Han Serif SC VF`** (prose), **`HarmonyOS Sans` + `HarmonyOS Sans SC`** (charts/tables/footer), and **`IBM Plex Mono`** (inline code/formulas), with clean system fallbacks. For macOS/Windows installation instructions, see `README.md`.
