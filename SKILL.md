@@ -17,14 +17,14 @@ Produce calm, high-trust editorial PDFs modeled on modern research lab publicati
 
 ## Two Formats
 
-- **Full Report (`mode-full`)**: Warm-stone cover with a single accent rule → narrow-column serif prose and standalone full-width double-mat vector visuals → optional compact appendix tables and an honest closing scope note.
+- **Full Report (`mode-full`)**: Warm-stone cover with a crisp title, single accent rule, and concise thesis subtitle → narrow-column serif prose and standalone full-width double-mat vector visuals → optional compact appendix tables and an honest closing scope note.
 - **1-Page Summary (`mode-summary`)**: Asymmetric 2-column executive brief (left bold-lead prose, right compact vector visual cards) tuned to fit comfortably on 1 page.
 
 ## Workflow
 
 ### 1. Frame Thesis & Visual Plan
 - When refactoring raw notes or an existing draft, extract verified facts and numbers first and design the visual hierarchy fresh: use a vector chart when visual encoding reveals structure at a glance, and use hairline tables for exact multi-column lookups.
-- Clarify the single thesis and reader goal, keeping core insights in the main narrative and secondary reference inventories in a compact appendix.
+- Anchor on the user's stated thesis and decision focus (or distill one clear thesis when none is given): devote main-body prose and standalone figures only to points that advance it, tucking secondary metrics and reference inventories into notes or a compact appendix.
 - Outline each section's takeaway and assign each figure one clear question with an encoding that fits its data shape (e.g., log bar, slope/anchor plot, 100% stacked column, grouped horizontal bar with semantic axis ends, boxed-legend grouped bar, or system diagram).
 
 ### 2. Generate Honest Full-Width Vector Visuals

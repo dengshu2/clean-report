@@ -1,4 +1,4 @@
-/* clean-report v0.4.2 — Layered Design System Tokens + Minimal Editorial Primitives */
+/* clean-report v0.4.3 — Layered Design System Tokens + Minimal Editorial Primitives */
 
 /* ========================== L1 / L2: SEMANTIC TOKENS ========================== */
 
@@ -163,8 +163,8 @@ body {
 .prose p,
 .prose-col p {
   margin: 0 0 11px 0;
-  text-align: justify;
-  text-justify: inter-ideograph;
+  text-align: left;
+  text-wrap: pretty;
   line-break: strict;
   orphans: 2;
   widows: 2;
@@ -199,8 +199,8 @@ body {
 .prose-col li {
   margin-bottom: 7px;
   line-height: 1.72;
-  text-align: justify;
-  text-justify: inter-ideograph;
+  text-align: left;
+  text-wrap: pretty;
   line-break: strict;
   orphans: 2;
   widows: 2;
@@ -213,6 +213,10 @@ code, .mono {
   padding: 0 3px;
   border-radius: 2px;
   overflow-wrap: break-word;
+}
+
+.cover code, .cover .mono {
+  background: rgba(28, 27, 25, 0.06);
 }
 
 h2 code, h3 code, strong code {
