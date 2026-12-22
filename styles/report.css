@@ -1,4 +1,4 @@
-/* clean-report v0.4.3 — Layered Design System Tokens + Minimal Editorial Primitives */
+/* clean-report v0.4.4 — Layered Design System Tokens + Minimal Editorial Primitives */
 
 /* ========================== L1 / L2: SEMANTIC TOKENS ========================== */
 
@@ -140,6 +140,8 @@ body {
   color: var(--ink-2);
   max-width: 5.2in;
   margin: 0;
+  text-wrap: pretty;
+  line-break: strict;
 }
 
 .cover-meta {
@@ -209,14 +211,10 @@ body {
 code, .mono {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: #F4F2EC;
+  background: rgba(28, 27, 25, 0.06);
   padding: 0 3px;
   border-radius: 2px;
   overflow-wrap: break-word;
-}
-
-.cover code, .cover .mono {
-  background: rgba(28, 27, 25, 0.06);
 }
 
 h2 code, h3 code, strong code {
@@ -403,7 +401,7 @@ body.mode-summary { width: 8.5in; min-height: 11in; }
 .summary-subtitle { font-family: var(--font-sans); font-size: 10.5pt; font-weight: 500; color: var(--accent); margin: 0; }
 .summary-main { flex: 1; padding: 0.26in 0.56in 0.14in 0.56in; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .summary-row { display: grid; grid-template-columns: 2.38in 1fr; gap: 0.28in; align-items: start; }
-.summary-prose { font-family: var(--font-serif); font-size: 9.1pt; line-height: 1.64; color: var(--ink); padding-top: 2px; }
+.summary-prose { font-family: var(--font-serif); font-size: 9.1pt; line-height: 1.64; color: var(--ink); padding-top: 2px; text-wrap: pretty; line-break: strict; }
 .summary-prose strong { font-weight: 700; color: var(--ink-strong); }
 .summary-card { background: var(--canvas-bg); border: 0.75px solid #E8E4DB; border-radius: 7px; padding: 10px 14px 8px 14px; }
 .summary-card-title { font-family: var(--font-sans); font-size: 8.5pt; font-weight: 600; color: var(--ink-strong); margin-bottom: 5px; }
