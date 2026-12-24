@@ -45,7 +45,8 @@ Produce calm, high-trust editorial PDFs modeled on modern research lab publicati
 # Windows users can run `python` instead of `python3`
 python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
 ```
-- Review script output first: page count, per-page character distribution, sparse body page alerts (`< 100` chars), and PDF text-layer integrity (`\ufffe` glyph check).
+- `render.py` automatically runs number/unit and Chinese ordinal binding plus the vendored Good Rag line-breaking engine on a temporary HTML copy before printing—do **not** manually insert `&nbsp;` or `<wbr>` in prose just to chase line breaks (add `data-good-rag="off"` on a container or pass `--no-good-rag` only if a tight layout such as a 1-page summary overflows or needs raw browser wrapping).
+- Review script output first: page count, per-page character distribution, sparse body page alerts (`< 100` chars), PDF text-layer integrity (`\ufffe` glyph check), Good Rag application summary, and `--preview` typography warnings (`BAD_RAG` / `WIDOW` / `SPLIT_UNIT`).
 - Visually inspect rendered `preview/page_*.png` files for breathing room, chart proportions, label clarity, and clean pagination breaks—confirming key figures feel generous (splitting cramped multi-panel charts into standalone figures and letting page count adjust naturally), then re-verify updated pages.
 
 ## Typography Note

@@ -1,4 +1,4 @@
-/* clean-report v0.4.4 — Layered Design System Tokens + Minimal Editorial Primitives */
+/* clean-report v0.5.0 — Layered Design System Tokens + Minimal Editorial Primitives */
 
 /* ========================== L1 / L2: SEMANTIC TOKENS ========================== */
 
@@ -373,8 +373,12 @@ table.compact { font-size: 7.8pt; line-height: 1.42; }
 table.compact th,
 table.compact td { padding: 5px 8px 5px 0; }
 
-td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.hairline th.num,
+table.editorial th.num,
+td.num,
+th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 td.nowrap { white-space: nowrap; }
+.nowrap { white-space: nowrap; }
 
 .end-note {
   width: var(--measure-prose);
