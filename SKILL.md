@@ -37,7 +37,7 @@ Produce calm, high-trust editorial PDFs modeled on modern research lab publicati
   ```css
   @page { @bottom-left { content: "报告简称"; } }
   ```
-- Tune the theme through `:root` tokens (`--accent`, `--accent-dark`, `--accent-soft`, `--measure-prose`, `--measure-figure`), using `.prose` (or `.prose-col`, including `h3`, `ul`, `ol`), `.figure-block`, `.formula`, `.table-title`, `table.hairline` / `table.editorial` (add `.compact` for dense appendices, `td.col-name` for sticky labels, `tr.group-end` for logical row groups), `.table-note`, and `.end-note`.
+- Tune the theme through `:root` tokens (`--accent`, `--accent-dark`, `--accent-soft`, `--measure-prose`, `--measure-figure`), sticking to the built-in primitive classes: `.cover-rule`, `h2.section-title` (add `.first-on-page` at page tops; `.prose h2` is also styled), `.prose` / `.prose-col` (including `h3`, `ul`, `ol`), `.callout` (or `.prose blockquote`), `.figure-block`, `.formula`, `.wide-col` (full-width appendix/table column), `.table-block` (atomic keep-together wrapper for title + table + note), `.table-title`, `table.hairline` / `table.editorial` (add `.compact` for dense appendices, `td.col-name` for sticky labels, `tr.group-end` for logical row groups), `.table-note`, and `.end-note` (add `.wide` inside/matching `.wide-col`).
 - Keep short URLs wrapped in `white-space: nowrap` to preserve clean copy-paste extraction, and close with an honest methodology and scope note.
 
 ### 4. Render, Check Diagnostics & Visually Inspect
@@ -46,7 +46,7 @@ Produce calm, high-trust editorial PDFs modeled on modern research lab publicati
 python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
 ```
 - `render.py` automatically runs number/unit and Chinese ordinal binding plus the vendored Good Rag line-breaking engine on a temporary HTML copy before printing—do **not** manually insert `&nbsp;` or `<wbr>` in prose just to chase line breaks (add `data-good-rag="off"` on a container or pass `--no-good-rag` only if a tight layout such as a 1-page summary overflows or needs raw browser wrapping).
-- Review script output first: page count, per-page character distribution, sparse body page alerts (`< 100` chars), PDF text-layer integrity (`\ufffe` glyph check), Good Rag application summary, and `--preview` typography warnings (`BAD_RAG` / `WIDOW` / `SPLIT_UNIT`).
+- Review script output first: page count, per-page character distribution, sparse body page alerts (`< 100` chars), PDF text-layer integrity (`\ufffe` glyph check), Good Rag application summary, `--preview` typography warnings (`BAD_RAG` / `WIDOW` / `SPLIT_UNIT`), and layout alignment checks (`TABLE_MISALIGN` / `CALLOUT_MISALIGN`).
 - Visually inspect rendered `preview/page_*.png` files for breathing room, chart proportions, label clarity, and clean pagination breaks—confirming key figures feel generous (splitting cramped multi-panel charts into standalone figures and letting page count adjust naturally), then re-verify updated pages.
 
 ## Typography Note

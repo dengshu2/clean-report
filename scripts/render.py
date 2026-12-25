@@ -224,10 +224,65 @@ AUDIT_JS = r"""
       }
     });
 
+    var layoutIssues = [];
+    if (!document.body.classList.contains('mode-summary')) {
+      var tables = Array.prototype.slice.call(document.querySelectorAll('table.hairline, table.editorial'));
+      tables.forEach(function (tbl, tidx) {
+        var tr = tbl.getBoundingClientRect();
+        if (tr.width <= 0) return;
+        var prev = tbl.previousElementSibling;
+        if (prev && prev.classList.contains('table-title')) {
+          var pr = prev.getBoundingClientRect();
+          var dl = Math.abs(pr.left - tr.left);
+          var dw = Math.abs(pr.width - tr.width);
+          if (dl > 4 || dw > 4) {
+            layoutIssues.push({
+              type: 'TABLE_MISALIGN',
+              target: 'table#' + (tidx + 1) + ' title',
+              detail: 'left_diff=' + dl.toFixed(1) + 'px width_diff=' + dw.toFixed(1) + 'px'
+            });
+          }
+        }
+        var next = tbl.nextElementSibling;
+        if (next && next.classList.contains('table-note')) {
+          var nr = next.getBoundingClientRect();
+          var dl2 = Math.abs(nr.left - tr.left);
+          var dw2 = Math.abs(nr.width - tr.width);
+          if (dl2 > 4 || dw2 > 4) {
+            layoutIssues.push({
+              type: 'TABLE_MISALIGN',
+              target: 'table#' + (tidx + 1) + ' note',
+              detail: 'left_diff=' + dl2.toFixed(1) + 'px width_diff=' + dw2.toFixed(1) + 'px'
+            });
+          }
+        }
+      });
+
+      var proseRef = document.querySelector('.prose, .prose-col');
+      if (proseRef) {
+        var proseRect = proseRef.getBoundingClientRect();
+        var callouts = Array.prototype.slice.call(document.querySelectorAll('.callout, blockquote'));
+        callouts.forEach(function (el, cidx) {
+          if (el.closest('.wide-col')) return;
+          var cr = el.getBoundingClientRect();
+          if (cr.width <= 0) return;
+          var dl = Math.abs(cr.left - proseRect.left);
+          var dw = Math.abs(cr.width - proseRect.width);
+          if (dl > 4 || dw > 4) {
+            layoutIssues.push({
+              type: 'CALLOUT_MISALIGN',
+              target: el.tagName.toLowerCase() + '.callout#' + (cidx + 1),
+              detail: 'left_diff=' + dl.toFixed(1) + 'px width_diff=' + dw.toFixed(1) + 'px'
+            });
+          }
+        });
+      }
+    }
+
     var tag = document.createElement('script');
     tag.id = '__rag_audit__';
     tag.type = 'application/json';
-    tag.textContent = JSON.stringify({ auditedBlocks: els.length, flagged: items });
+    tag.textContent = JSON.stringify({ auditedBlocks: els.length, flagged: items, layoutIssues: layoutIssues });
     document.body.appendChild(tag);
   }
 
@@ -617,6 +672,12 @@ def main():
                     if it["splitUnits"]:
                         detail += f" split={','.join(it['splitUnits'])}"
                     print(f"WARN: typography [{it['id']}] {tags} — {detail}")
+            layout_issues = audit_log.get("layoutIssues", [])
+            if not layout_issues:
+                print("Layout alignment: OK")
+            else:
+                for li in layout_issues:
+                    print(f"WARN: layout [{li['type']}] {li['target']} — {li['detail']}")
         else:
             print("WARN: typography audit did not return results")
 
