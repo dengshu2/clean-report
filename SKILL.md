@@ -1,53 +1,70 @@
 ---
 name: clean-report
-description: 'Create clean, restrained, big-tech editorial PDF reports, technical guides, and 1-page executive summaries using HTML/CSS, varied vector SVG visuals, and Headless Chrome (Skia/PDF). Use when the user asks to write, structure, or typeset a research report, technical survey, onboarding guide, whitepaper, or 1-page briefing PDF (研报、调研报告、新手指南、技术汇报、白皮书、一页核心发现).'
+description: 'Create clean, restrained, big-tech editorial PDF reports, technical guides, and 1-page executive summaries using Typst native typesetting and standalone vector SVG visuals. Use when the user asks to write, structure, or typeset a research report, technical survey, onboarding guide, whitepaper, or 1-page briefing PDF (研报、调研报告、新手指南、技术汇报、白皮书、一页核心发现).'
 ---
 
 # clean-report
 
-Produce calm, high-trust editorial PDFs modeled on modern research lab publications, pairing layered design tokens, generous whitespace, single-topic vector visuals, and a verified Chromium rendering loop.
+Produce calm, high-trust editorial PDFs modeled on modern research lab publications, powered by **Typst native typesetting** (global optimized line breaking, CJK-Latin pairing, deterministic code/unit wrapping, ~200 ms compilation, compact pure-vector PDFs) paired with standalone Python-generated vector SVG visuals.
 
 ## Core Principles
 
-1. **Editorial Breathing Room First**: Let natural page count follow the material. Give figures generous vertical air, keep prose in a calm single reading column (`~5.15in`), and welcome natural pacing between airy chart pages and quieter text pages.
-2. **One Figure, One Thesis, Full-Width Canvas**: Place each vector visual in its own full-width double mat (`6.72in`) with comfortable vertical proportion (~35%–50% of page height) so bars, curves, and direct labels read effortlessly at a glance. Give distinct topics or encodings their own standalone canvas instead of squeezing them into small side-by-side panels—let the report take an extra page when needed so key figures never shrink or crowd. Keep the main flow narrative-first, and gather detailed raw reference tables into a compact closing appendix when readers need exact lookups.
-3. **Quiet, High-Trust Craft**: Ground 95%+ of each page in near-black ink and warm neutrals with one muted accent chosen for the subject (`--accent`; default terracotta `#C85F3C`). Let typography, weight, and spacing carry hierarchy cleanly, reserving numbering for genuinely sequential steps and `<code>` for machine literals. Write prose in natural idiomatic cadence (for Chinese, favor crisp short sentences with periods, commas, colons, and parentheses rather than nested dash clauses).
-4. **Honest, Script-Computed Visuals**: Compute SVG coordinates deterministically from source data in Python, plot disclosed values directly, mark estimates or visual readings transparently (e.g., `*` or hollow markers), and choose baselines that represent the true scale of change.
-5. **Token-First Styling & Visual Verification**: Inline `styles/report.css` and adapt semantic CSS variables (`--accent`, `--measure-*`, spacing) cleanly for the subject. Use natural flow pagination with `break-inside: avoid`, render through `scripts/render.py --preview` with installed system fonts, and visually inspect the rendered PNGs before delivery.
+1. **Editorial Breathing Room First**: Let natural page count follow the material. Give figures generous vertical air, keep prose in the calm centered `5.15in` reading column, and welcome natural pacing between airy chart pages and quieter text pages.
+2. **One Figure, One Thesis, Full-Width Canvas**: Place each vector visual in its own full-width double-mat `#figure-block` (`6.72in`). Give distinct topics their own standalone canvas instead of squeezing them into cramped side-by-side panels. Gather detailed reference tables into a closing appendix via `#editorial-table(wide: true, compact: true, ...)`.
+3. **Quiet, High-Trust Craft**: Ground 95%+ of each page in near-black ink and warm neutrals with one muted accent ramp (`accent`, `accent-dark`, `accent-soft`; default terracotta `#C85F3C`). Reserve numbering for sequential steps and inline `` `code` `` for machine literals. Write crisp idiomatic prose.
+4. **Honest, Script-Computed Visuals**: Compute SVG coordinates deterministically from source data in Python, plot disclosed values directly, and mark estimates transparently (`*` or hollow markers).
+5. **Start From Verified Examples & Inspect Visually**: Mirror [`examples/full.typ`](examples/full.typ) or [`examples/summary.typ`](examples/summary.typ), compile through `scripts/render.py --preview`, check diagnostics, and visually inspect every rendered `preview/page_*.png`.
 
 ## Two Formats
 
-- **Full Report (`mode-full`)**: Warm-stone cover with a crisp title, single accent rule, and concise thesis subtitle → narrow-column serif prose and standalone full-width double-mat vector visuals → optional compact appendix tables and an honest closing scope note.
-- **1-Page Summary (`mode-summary`)**: Asymmetric 2-column executive brief (left bold-lead prose, right compact vector visual cards) tuned to fit comfortably on 1 page.
+- **Full Report (`mode: "full"`, default)**: Warm-stone full-bleed `#cover(...)` → centered `5.15in` serif prose and standalone `6.72in` double-mat SVGs → optional `6.80in` compact appendix tables and `#end-note`. See `examples/full.typ`.
+- **1-Page Summary (`mode: "summary"`)**: Asymmetric 2-column executive brief with a **hard 1-page assertion** (fails compilation if content overflows page 1). Keep to 2–3 `#summary-row`s, ~70–110 Chinese chars per row, header ≤ 2 lines, and landscape SVGs. See `examples/summary.typ`.
 
 ## Workflow
 
 ### 1. Frame Thesis & Visual Plan
-- When refactoring raw notes or an existing draft, extract verified facts and numbers first and design the visual hierarchy fresh: use a vector chart when visual encoding reveals structure at a glance, and use hairline tables for exact multi-column lookups.
-- Anchor on the user's stated thesis and decision focus (or distill one clear thesis when none is given): devote main-body prose and standalone figures only to points that advance it, tucking secondary metrics and reference inventories into notes or a compact appendix.
-- Outline each section's takeaway and assign each figure one clear question with an encoding that fits its data shape (e.g., log bar, slope/anchor plot, 100% stacked column, grouped horizontal bar with semantic axis ends, boxed-legend grouped bar, or system diagram).
+- Extract verified facts and numbers first; use a vector chart for patterns/trends and a hairline table for exact multi-column lookups.
+- Anchor on the user's thesis and decision focus; tuck secondary reference inventories into notes or a compact appendix.
 
-### 2. Generate Honest Full-Width Vector Visuals
-- Write a short Python script to emit crisp inline `<svg viewBox="0 0 640 H">` visuals inside `.figure-block > .figure-mat > .figure-canvas`, sized generously enough that labels and data points read effortlessly without shrinking into cramped sub-panels.
-- Keep visual grammar cohesive across figures: `#E6E2D8` hairlines, `#7C7870` muted annotations, inherited `var(--font-sans)`, generous label separation, and solid `#FBFBF6` backing pills wherever text crosses a reference line.
-
-### 3. Assemble Token-Styled HTML (`styles/report.css`)
-- Inline `<skill_dir>/styles/report.css` so the HTML is fully self-contained.
-- Define the running footer directly in `<style>` for `mode-full` (Headless Chrome reads `@page` margin boxes directly):
-  ```css
-  @page { @bottom-left { content: "报告简称"; } }
+### 2. Generate Honest Standalone Vector SVGs
+- Emit `.svg` files (`viewBox="0 0 640 H"`) from Python with explicit hex colors and font stack (Typst/usvg ignores CSS `var(--...)` and does not inherit document fonts into `<svg>`):
+  ```xml
+  font-family="HarmonyOS Sans, HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
   ```
-- Tune the theme through `:root` tokens (`--accent`, `--accent-dark`, `--accent-soft`, `--measure-prose`, `--measure-figure`), sticking to the built-in primitive classes: `.cover-rule`, `h2.section-title` (add `.first-on-page` at page tops; `.prose h2` is also styled), `.prose` / `.prose-col` (including `h3`, `ul`, `ol`), `.callout` (or `.prose blockquote`), `.figure-block`, `.formula`, `.wide-col` (full-width appendix/table column), `.table-block` (atomic keep-together wrapper for title + table + note), `.table-title`, `table.hairline` / `table.editorial` (add `.compact` for dense appendices, `td.col-name` for sticky labels, `tr.group-end` for logical row groups), `.table-note`, and `.end-note` (add `.wide` inside/matching `.wide-col`).
-- Keep short URLs wrapped in `white-space: nowrap` to preserve clean copy-paste extraction, and close with an honest methodology and scope note.
+- Keep visual grammar cohesive: `#E6E2D8` hairlines, `#7C7870` muted annotations, `#FBFBF6` ivory canvas (with solid backing pills wherever text crosses a reference line), and generous label separation.
+
+### 3. Assemble Clean Typst Document (`report.typ`)
+Import the offline package bundled with this skill (resolved automatically by `scripts/render.py` via `--package-path`):
+```typst
+#import "@local/clean-report:1.0.0": *
+
+#show: report.with(
+  title: "报告完整标题",
+  running-title: "报告简称", // optional; defaults to title
+  // accent: rgb("#C85F3C"), accent-dark: rgb("#9E3E22"), accent-soft: rgb("#E5B7A3"),
+  // justify: true,
+  // mode: "full",           // "full" or "summary"
+)
+```
+**Key Primitives & Contracts**:
+- `#cover(org:, title:, subtitle:, meta: (...), mark: auto)`: keep title ≤ 3 lines (use `#linebreak()` for intentional breaks).
+- `== 二级章节`, `=== 三级小节`, `#callout(title:, accent:, accent-dark:)[...]`, `#formula[...]`, `#figure-block(caption:)[#image("fig1.svg", width: 100%)]`, `#wide-block[...]`, `#end-note(title:, wide: false)[...]`, `#qty("1,024.5", "MB")`.
+- `#editorial-table(title:, note:, columns:, align:, wide: false, compact: false, breakable: false, group-ends: (), header: (...), ..rows)`: pass rows as tuples `([A], [B])` (or flat cells divisible by column count); use `fr` units (e.g. `(1.4fr, 1fr, 1fr)`) so the table spans the full container width; set `breakable: true` for long tables; omit `header` for headerless tables.
+- Summary mode: `#summary-header(org:, title:, subtitle:)`, `#summary-row(prose: [], card-title:, card-note:)[#image("card.svg", width: 100%)]`, `#summary-footer(left:, right:)`.
+
+**Typst CJK Writing Habits**:
+- Write **each Chinese paragraph on a single source line** (hard `Enter` inside a CJK paragraph becomes a space in Typst).
+- Escape literal `$` and `#` outside code/math (`\$`, `\#`).
+- Do **not** place unbreakable tokens longer than ~35 ASCII chars inside narrow summary columns or table cells—move long literals to a fenced code block or appendix.
+- Let `lib.typ` handle `cjk-latin-spacing: auto`, `features: (chws: 1)`, unit/ordinal binding, and semantic breaks inside long inline `` `code` `` (`> 18` chars, never breaking on `-`).
 
 ### 4. Render, Check Diagnostics & Visually Inspect
 ```bash
 # Windows users can run `python` instead of `python3`
-python3 <skill_dir>/scripts/render.py report.html -o report.pdf --preview
+python3 <skill_dir>/scripts/render.py report.typ -o report.pdf --preview
 ```
-- `render.py` automatically runs number/unit and Chinese ordinal binding plus the vendored Good Rag line-breaking engine on a temporary HTML copy before printing—do **not** manually insert `&nbsp;` or `<wbr>` in prose just to chase line breaks (add `data-good-rag="off"` on a container or pass `--no-good-rag` only if a tight layout such as a 1-page summary overflows or needs raw browser wrapping).
-- Review script output first: page count, per-page character distribution, sparse body page alerts (`< 100` chars), PDF text-layer integrity (`\ufffe` glyph check), Good Rag application summary, `--preview` typography warnings (`BAD_RAG` / `WIDOW` / `SPLIT_UNIT`), and layout alignment checks (`TABLE_MISALIGN` / `CALLOUT_MISALIGN`).
-- Visually inspect rendered `preview/page_*.png` files for breathing room, chart proportions, label clarity, and clean pagination breaks—confirming key figures feel generous (splitting cramped multi-panel charts into standalone figures and letting page count adjust naturally), then re-verify updated pages.
+- `render.py` refuses to overwrite `.typ` / non-`.pdf` files, exports PNGs safely via a temp dir, runs native Typst `--deps` SVG lint, and invokes optional `scripts/audit.py` if `pypdfium2` + `pdfminer.six` are installed locally (`AUDIT SKIPPED` otherwise — never downloads packages implicitly).
+- Review output: compile time, PDF size, SVG warnings, `Chars/page`, `OVERFLOW`, `PARAGRAPH_UNDERFILL`, `SHORT_LINE`, `SHORT_LAST_LINE`, `SPLIT_UNIT`, `\ufffe`, `\u200b`, and visually inspect every `preview/page_*.png`.
 
 ## Typography Note
-`styles/report.css` binds installed cross-platform open-source system fonts: **`Source Han Serif SC VF`** (prose), **`HarmonyOS Sans` + `HarmonyOS Sans SC`** (charts/tables/footer), and **`IBM Plex Mono`** (inline code/formulas), with clean system fallbacks. For macOS/Windows installation instructions, see `README.md`.
+`lib.typ` pairs Latin editorial serif **`Charter`** (macOS built-in; falls back to Typst-bundled **`Libertinus Serif`** on Windows/Linux) with **`Source Han Serif SC`** for prose, **`HarmonyOS Sans` + `HarmonyOS Sans SC`** for UI/charts/tables, and **`IBM Plex Mono`** for code/formulas. See `README.md` for installation details.

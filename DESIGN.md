@@ -1,32 +1,49 @@
 # clean-report Design Reference (Iteration Only)
 
-> **Scope note:** This file is **strictly for developing and iterating on the `clean-report` skill itself** across machines or future models. Normal PDF generation reads only `SKILL.md`, `styles/report.css`, and `scripts/render.py`.
+> **Scope note:** This file is **strictly for developing and iterating on the `clean-report` skill itself** across machines or future models. Normal PDF generation reads only `SKILL.md`, `examples/`, `packages/local/clean-report/1.0.0/lib.typ`, and `scripts/render.py`.
 
 ## North-Star Reference Publications
 
 - **Full Report (22 pages, Letter `612×792pt`)**: *Evidence from scaling agents at Anthropic* (The Anthropic Institute, 2026-12-15)
   https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf
 - **1-Page Summary (Letter)**:
-  https://assets.claude.com/cf59910693c2c7a052a0ba62959907ca1ec2fcc3.pdf
+  https://assets.claude.com/cf59910693c2c7a052caee54060fba473d45947d.pdf
 
 ## Empirical Visual & Rhythm Benchmarks
 
-Measured directly from the official 22-page PDF (rendered by Chromium `Skia/PDF`):
-
-- **Density rhythm**: Chart-heavy pages carry roughly **470–654 English non-whitespace chars** (~180–260 Chinese chars equivalent); prose-heavy pages carry **~1,800–2,080 English chars** (~700–800 Chinese chars equivalent). Wide page-to-page variation (>120%) is a feature of calm editorial pacing.
+- **Density rhythm**: Chart-heavy pages carry roughly **470–654 English non-whitespace chars** (~180–260 Chinese chars equivalent); prose-heavy pages carry **~1,800–2,080 English chars** (~700–800 Chinese chars equivalent).
 - **Cover anatomy**: Full-bleed warm stone (`#ECEBE4`), minimalist mark, organization line, generous serif title, single terracotta hairline rule, concise subtitle, and muted attribution at the foot.
-- **Interior rhythm**: Pure white paper, single narrow serif column (`~5.15in`), quiet bottom footer (left short title, right page number). Each figure sits alone inside a full-width sage-oatmeal outer mat (`#E5E6DC`) and warm ivory inner canvas (`#FBFBF6`), spanning roughly **35%–55% of page height**.
-- **Chart grammar**: One clear question per figure, direct end/segment labels, semantic explanations at axis ends (e.g., `0` vs `1`), boxed two-line legends when encoding conceptual categories, and restrained warm-neutral + single-accent ramps.
+- **Interior rhythm**: Pure white paper, single narrow serif column (`5.15in`), quiet bottom footer (`6.80in` span: left short title, right page number). Each figure sits alone inside a full-width sage-oatmeal outer mat (`#E5E6DC`) and warm ivory inner canvas (`#FBFBF6`).
 
-## Engineering Pitfalls Observed in Local Ablations (`pdf-lab/`)
+## Migration Archive: Chrome HTML/CSS (v0.2–v0.5.1) → Typst Native (v1.0.0)
 
-1. **PDF `/ToUnicode` compatibility (`\ufffe`)**: Binding local `@font-face` variable TTFs via Playwright Chromium (`m139`) caused older PDFium extractors (`pypdfium2 5.6.0`) to emit `1,897` `\ufffe` characters (dropping digits/punctuation), though newer PDFium (`5.15.2`) recovered them. Routing through `scripts/render.py` (system Chrome `Skia/PDF`) with installed system font names stays cleanly readable across PDF viewers and extractors.
-2. **Variable serif `Type3` PDF bloat**: Using `Source Han Serif SC VF` for full body prose causes Chrome `Skia/PDF` to emit ~250–480 `Type3` font subsets (~2.3–3.9 MB for an 8–10 page report), whereas static sans body text keeps PDFs around ~825 KB (`Type3` < 60). Note also that `font-weight: 600` on VF serif can render subtly on Windows; prefer `700` for clear lead-in emphasis.
-3. **CSS `string-set` in Headless Chrome**: Chromium ignores CSS `string-set` in `@page` margin boxes; define the short running title directly in `@page { @bottom-left { content: "..."; } }`.
-4. **Over-constrained stylesheets backfire**: A rigid 671-line stylesheet forced an 8-chart survey to 11 pages and triggered 127 lines of inline CSS overrides. Layered tokens + minimal primitives keep styles clean and adaptable.
-5. **Hyphenated URLs & soft breaks**: Soft-breaking URLs inside `<code>` at line boundaries can emit a stray `\ufffe`; wrapping short URLs in `white-space: nowrap` keeps text extraction spotless.
-6. **Cramped dual panels under implicit page budgets (`2026-12-22`)**: Packing two unrelated charts or coordinate systems into one `640px`-wide canvas shrinks labels and degrades readability. Lightly nudging models to give distinct visuals their own standalone canvas and allow extra pages works better than hard-coding pixel floors or locking rhythm tokens.
-7. **Warm-stone cover code pills & subtitle wrapping (`2026-12-22`)**: Solid `code` chips (`#F4F2EC`) appear brighter than `--cover-bg` (`#ECEBE4`) and read like white patches on warm-stone surfaces. Global `code, .mono` now uses translucent ink (`rgba(28, 27, 25, 0.06)`) so it adapts uniformly across `--paper`, `.cover`, `.summary-header`, and `.summary-card` without surface-specific overrides. Long machine table names inside Chinese cover subtitles also split words awkwardly and create trailing orphan characters—keep cover subtitles thesis-focused while placing identifiers in `.cover-meta`, and apply `text-wrap: pretty; line-break: strict;` to `.cover-subtitle` and `.summary-prose` to reduce orphan lines.
-8. **Justified prose rivers in narrow mixed CJK/code columns (`2026-12-22`)**: In Chrome's greedy line-breaker, `text-align: justify` pushes unbreakable `snake_case` tokens (e.g., `behavior_type=1`) onto the next line and stretches the preceding Chinese line into glaring gaps, tempting models to rewrite prose purely to dodge bad spacing. `v0.4.3` defaults `.prose p` and `.prose li` to `text-align: left; text-wrap: pretty;` (keeping CLREQ optical spacing and `line-break: strict`, aligned with Tufte/Butterick/Anthropic narrow-column practice); pure-Chinese narrative docs can opt into `text-align: justify` per report.
-9. **Complementary rag balancing & deterministic unit binding in `render.py` (`2026-12-24`)**: In a 3-way ablation (`Baseline` vs pure HTML/CSS rules vs vendored Good Rag engine `https://github.com/jeanxcrj/good-rag`), `text-wrap: balance` split Chinese words (e.g., `标 / 识符`) on short subtitles and `<wbr>` broke `<code>` chips (and stranded a leading `/` if applied naively). In contrast, the unmodified Good Rag engine (MIT, `scripts/vendor/goodrag-engine.mjs`, injected temporarily at render time with `--virtual-time-budget=5000`) kept all `<code>` identifiers intact while flattening `p-snake` (`7.71em → 1.00em`), `p-path` (`2.00em → 1.00em`), and pure-Chinese widows (`8.3% → 19.5%`) with `\ufffe = 0`. Its one blind spot was spaced Latin units (`128 ms`) and Chinese ordinals (`第 2 阶段`), which deterministic HTML-parser binding (`&nbsp;` / `.nowrap`) locks cleanly. `v0.5.0` moves both steps—plus the read-only `BAD_RAG`/`WIDOW`/`SPLIT_UNIT` audit under `--preview`—into `scripts/render.py` by default (`--no-good-rag` opts out), keeping source HTML clean and prompt instructions minimal.
-10. **Container-coupled table headers/notes, missing `.callout`, and silent class drift (`2026-12-24`)**: In a production report built by an agent, custom wrappers broke alignment in two ways: (a) `.table-title` and `.table-note` lacked `--measure-prose` centering, so wrapping a table in a custom wide container instead of `.wide-col` caused headers/notes to span `6.80in` while `table.hairline` fell back to centered `5.15in`; (b) the missing `.callout` primitive prompted an ad-hoc `margin: 12pt 0` override that pinned callout boxes to the left page margin instead of the centered reading column. Meanwhile, class-name drift (`h2.section-heading` vs `h2.section-title`, `.cover-accent-rule` vs `.cover-rule`) silently degraded headings and dropped the cover hairline. `v0.5.1` hardens `styles/report.css` with `--callout-bg`, standard `.callout`/`blockquote` and `.table-block` primitives, unified width coupling for `.table-title`/`.table-note`/tables, and `.prose h2` fallback styling; documents the full primitive class list in `SKILL.md`; and adds read-only `TABLE_MISALIGN`/`CALLOUT_MISALIGN` geometry checks to `render.py --preview`.
+### Empirical Benchmark: Real 9-Page Report (`data-engineer-career-2027`, `2026-12-30`)
+| Metric | v0.5.1 (Chrome + Good Rag) | v1.0.0 (Typst 0.15.1 Native) |
+| :--- | :---: | :---: |
+| Page count | 9 pages | **9 pages** |
+| Compile speed | ~2–3 s | **~212 ms** (**10×+ faster**) |
+| PDF size | 1,876 KB (1.8 MB) | **651.5 KB** (**65% smaller**) |
+| Prose audit | Orphan line at P6 top; Good Rag shrink | **0 warnings** (18/18 multi-line paras OK) |
+| `\ufffe` / `\u200b` / `SPLIT_UNIT` | — | **0 / 0 / 0** |
+
+## Typst 0.15.1 Engineering Notes Verified Locally
+
+1. **Zero-stretch, zero-pollution breakable inline code**:
+   - `sym.zws` emits `\u200b` into `pypdfium2` text extraction.
+   - `highlight(...) + h(0pt)` does not trigger breaks in Typst 0.15.1.
+   - `highlight(...) + text(size: 0pt)[ ]` breaks cleanly with zero `\u200b`, but allows Typst to stretch joints under `justify: true`.
+   - **Final winner**: consecutive semantic `box(...)` segments (`0.88em`, single unified helper for short, delimiter-less, and breakable tokens). Never breaks on `-` (prevents `datafusion-ext\ufffeplans`), never stretches inside `justify: true`, and emits **zero `\u200b` / `\ufffe` / stray spaces**.
+2. **Typst `em` scoping inside `par(leading: ...)`**:
+   - Always place `set text(size: ...)` **before** `set par(leading: ...)` inside the same scope block so `em` resolves against the target font size rather than outer `10.3pt`.
+3. **Exact baseline calibration (`18.54pt`)**:
+   - Typst's `par.leading` is the inter-line gap between line boxes. With `Charter` + `Source Han Serif SC`, `leading: 0.82em` / `spacing: 1.52em` yields `18.54pt` intra-paragraph baselines, `25.75–26.99pt` paragraph gaps, and `24.75pt` `h2 → body` spacing.
+4. **Latin-first editorial serif pairing (`covers: "latin-in-cjk"`)**:
+   - `Georgia` was rejected for default oldstyle figures (`P0` renders like `Po`).
+   - **`Charter`** (macOS built-in) + **`Libertinus Serif`** (bundled with Typst across OSes) both provide crisp lining numerals; `Source Han Serif SC` handles CJK (`~/Library/Fonts/SourceHanSerif-VF.otf.ttc` renders 400/600/700 cleanly with zero tofu).
+5. **CJK unit binding & regex edge cases**:
+   - Omit trailing `\b` after CJK units because Unicode regex treats adjacent CJK chars as `\w`. Use `#qty(value, unit)` for critical values where absolute guarantees matter.
+6. **v1.0.0 Review Hardening (`pi gpt-6.3-astra` + self-audit)**:
+   - Separated optional `scripts/audit.py` from `scripts/render.py` with explicit 3-state reporting (`OK` / `SKIPPED` / `FAILED`) and removed implicit `uv` network installs.
+   - Replaced source-regex SVG scanning with Typst native `--deps --deps-format json` post-compile lint.
+   - Enforced output overwrite protection (`P0-01`) and temp-dir safe PNG preview publishing (`P0-02`).
+   - Added hard 1-page `assert` in `mode: "summary"`, `editorial-table` column/row validation + headerless support, and minimal `examples/` templates.

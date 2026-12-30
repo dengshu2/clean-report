@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 196" font-family="HarmonyOS Sans, HarmonyOS Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect x="0" y="0" width="640" height="196" fill="#FBFBF6"/>
+  <text x="16" y="26" font-size="11.5" font-weight="600" fill="#141311">渲染引擎编译耗时对比（示例数据，越短越快）</text>
+  <text x="16" y="42" font-size="8.6" fill="#7C7870">同一份 9 页图文混排研报 · 仅作模板演示</text>
+  <line x1="170" y1="60" x2="170" y2="164" stroke="#C8C3B6" stroke-width="1"/>
+  <line x1="330" y1="60" x2="330" y2="164" stroke="#E6E2D8" stroke-width="0.9"/>
+  <line x1="490" y1="60" x2="490" y2="164" stroke="#E6E2D8" stroke-width="0.9"/>
+  <text x="170" y="180" text-anchor="middle" font-size="8.2" fill="#7C7870">0s</text>
+  <text x="330" y="180" text-anchor="middle" font-size="8.2" fill="#7C7870">1.0s</text>
+  <text x="490" y="180" text-anchor="middle" font-size="8.2" fill="#7C7870">2.0s</text>
+  <text x="158" y="88" text-anchor="end" font-size="9.5" fill="#4E4C47">Headless Chrome</text>
+  <rect x="170" y="75" width="384" height="18" rx="2" fill="#9A968D"/>
+  <text x="562" y="88" font-size="9" font-weight="600" fill="#141311">2.4s</text>
+  <text x="158" y="136" text-anchor="end" font-size="9.5" font-weight="600" fill="#141311">Typst Native</text>
+  <rect x="170" y="123" width="34" height="18" rx="2" fill="#C85F3C"/>
+  <text x="212" y="136" font-size="9" font-weight="600" fill="#9E3E22">0.21s（快 11×）</text>
+</svg>
