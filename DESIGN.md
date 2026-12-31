@@ -39,7 +39,8 @@
    - Typst's `par.leading` is the inter-line gap between line boxes. With `Charter` + `Source Han Serif SC`, `leading: 0.82em` / `spacing: 1.52em` yields `18.54pt` intra-paragraph baselines, `25.75–26.99pt` paragraph gaps, and `24.75pt` `h2 → body` spacing.
 4. **Latin-first editorial serif pairing (`covers: "latin-in-cjk"`)**:
    - `Georgia` was rejected for default oldstyle figures (`P0` renders like `Po`).
-   - **`Charter`** (macOS built-in) + **`Libertinus Serif`** (bundled with Typst across OSes) both provide crisp lining numerals; `Source Han Serif SC` handles CJK (`~/Library/Fonts/SourceHanSerif-VF.otf.ttc` renders 400/600/700 cleanly with zero tofu).
+   - **`Charter`** (macOS built-in) + **`Libertinus Serif`** (bundled with Typst across OSes) both provide crisp lining numerals; `Source Han Serif SC` handles CJK (`~/Library/Fonts/SourceHanSerif-VF.otf.ttc` renders 400/600/700 cleanly with zero tofu on macOS).
+   - **Windows variable TTF pitfall**: `SourceHanSerifSC-VF.ttf` (used in v0.x Chrome builds) renders CJK prose as tofu boxes under Typst 0.15 on Windows while still passing text-layer extraction. Always uninstall `SourceHanSerifSC-VF.ttf` and install the static OpenType weights (`SourceHanSerifSC-{Regular,Medium,SemiBold,Bold}.otf`).
 5. **CJK unit binding & regex edge cases**:
    - Omit trailing `\b` after CJK units because Unicode regex treats adjacent CJK chars as `\w`. Use `#qty(value, unit)` for critical values where absolute guarantees matter.
 6. **v1.0.0 Review Hardening (`pi gpt-6.3-astra` + self-audit)**:

@@ -62,17 +62,27 @@ def audit_pdf(pdf_path: Path) -> tuple[str, dict[str, Any] | str]:
         page_chars: list[int] = []
         bad_ufffe = 0
         bad_u200b = 0
-        for i in range(len(pdf)):
-            text = pdf[i].get_textpage().get_text_range()
-            bad_ufffe += text.count("\ufffe")
-            bad_u200b += text.count("\u200b")
-            page_chars.append(len("".join(text.split())))
+        try:
+            num_pages = len(pdf)
+            for i in range(num_pages):
+                page = pdf[i]
+                textpage = page.get_textpage()
+                try:
+                    text = textpage.get_text_range()
+                finally:
+                    textpage.close()
+                    page.close()
+                bad_ufffe += text.count("\ufffe")
+                bad_u200b += text.count("\u200b")
+                page_chars.append(len("".join(text.split())))
+        finally:
+            pdf.close()
 
         paragraphs: list[dict[str, Any]] = []
         overflow_lines: list[dict[str, Any]] = []
 
         for pnum, layout in enumerate(extract_pages(str(pdf_path)), 1):
-            if pnum == 1 and len(pdf) > 1 and _looks_like_cover(layout, page_chars[0]):
+            if pnum == 1 and num_pages > 1 and _looks_like_cover(layout, page_chars[0]):
                 continue
 
             raw_lines: list[dict[str, Any]] = []
@@ -183,7 +193,7 @@ def audit_pdf(pdf_path: Path) -> tuple[str, dict[str, Any] | str]:
         return (
             "OK",
             {
-                "pages": len(pdf),
+                "pages": num_pages,
                 "pageChars": page_chars,
                 "ufffe": bad_ufffe,
                 "u200b": bad_u200b,

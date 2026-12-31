@@ -101,6 +101,9 @@ def find_typst() -> str:
     if sys_name == "Windows":
         local_app_data = os.environ.get("LOCALAPPDATA")
         if local_app_data:
+            winget_link = Path(local_app_data) / "Microsoft" / "WinGet" / "Links" / "typst.exe"
+            if winget_link.exists():
+                return str(winget_link)
             winget_pkgs = Path(local_app_data) / "Microsoft" / "WinGet" / "Packages"
             if winget_pkgs.exists():
                 for exe in winget_pkgs.glob("Typst.Typst_*/**/typst.exe"):
@@ -113,6 +116,25 @@ def find_typst() -> str:
         "  Linux:   cargo install --locked typst-cli\n"
         "Or set CLEAN_REPORT_TYPST=/path/to/typst."
     )
+
+
+def check_windows_font_pitfalls() -> list[str]:
+    """Warn on Windows if SourceHanSerifSC-VF.ttf is installed (causes tofu under Typst 0.15)."""
+    if platform.system() != "Windows":
+        return []
+    candidates = [Path(r"C:\Windows\Fonts\SourceHanSerifSC-VF.ttf")]
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    if local_app_data:
+        candidates.append(Path(local_app_data) / "Microsoft" / "Windows" / "Fonts" / "SourceHanSerifSC-VF.ttf")
+    found = [str(p) for p in candidates if p.exists()]
+    if not found:
+        return []
+    return [
+        "Detected SourceHanSerifSC-VF.ttf on Windows ("
+        + ", ".join(found)
+        + "), which renders CJK prose as tofu boxes in Typst 0.15; "
+        "uninstall it and install static SourceHanSerifSC-{Regular,Medium,SemiBold,Bold}.otf instead (see README.md)."
+    ]
 
 
 def filter_typst_warnings(stderr: str) -> list[str]:
@@ -288,6 +310,8 @@ def main() -> None:
 
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     typst_bin = find_typst()
+    for w in check_windows_font_pitfalls():
+        print(f"WARN: {w}")
 
     # Atomic PDF compile with native dependency graph output for post-compile SVG lint
     pdf_fd, tmp_pdf_name = tempfile.mkstemp(prefix=".clean_report_", suffix=".pdf", dir=str(pdf_path.parent))

@@ -74,7 +74,8 @@ clean-report/
   brew install --cask font-source-han-serif-vf font-harmonyos-sans font-harmonyos-sans-sc font-ibm-plex-mono
   ```
 - **Windows**（选中字体文件 → 右键「为所有用户安装」）：
-  - **思源宋体（正文中文）**：[SourceHanSerifSC-VF.ttf](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/Variable/TTF/SourceHanSerifSC-VF.ttf)
+  - **思源宋体（正文中文，必须使用静态 OTF）**：从 [source-han-serif OTF/SimplifiedChinese](https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese) 下载安装 [`Regular`](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/OTF/SimplifiedChinese/SourceHanSerifSC-Regular.otf)、[`Medium`](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/OTF/SimplifiedChinese/SourceHanSerifSC-Medium.otf)、[`SemiBold`](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/OTF/SimplifiedChinese/SourceHanSerifSC-SemiBold.otf)、[`Bold`](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/OTF/SimplifiedChinese/SourceHanSerifSC-Bold.otf)（或完整包 [`09_SourceHanSerifSC.zip`](https://github.com/adobe-fonts/source-han-serif/releases/latest)）。
+    > **注意**：Typst 0.15 在 Windows 下对 `SourceHanSerifSC-VF.ttf` 存在已知渲染缺陷（正文中文会变成方块）。若此前因 v0.x 安装过 `SourceHanSerifSC-VF.ttf`，请先将其卸载再安装静态 OTF。
   - **鸿蒙黑体（图表/表格/页脚）**：[HarmonyOS-Sans.zip](https://developer.huawei.com/images/download/next/HarmonyOS-Sans.zip)（同时安装 `HarmonyOS_Sans/` 与 `HarmonyOS_SansSC/`）
   - **IBM Plex Mono（代码/公式）**：[ibm-plex-mono.zip](https://github.com/IBM/plex/releases/download/%40ibm%2Fplex-mono%402.5.0/ibm-plex-mono.zip)
 
